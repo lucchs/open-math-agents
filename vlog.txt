@@ -1,0 +1,400 @@
+21:49:54 #323126 run 50499805195.1: 821s head=5e45832ccec2773a697e6cd014d4f128b4e4d60a dispatched_at=1797888973 verdict_started_at=1797888973 order_mode=use  Tphases=pr=0 prquery=1 gitreadskip=2 refs=2 decide=2 blobapi=2 blobready=3 lintrefapi=7 lintreuse=7 lintprep=7 indexed=8 lint=9 orderstart=9 orderunknown=16 reserve=16 premerge=17 gmheadok=18 gmheadfetch=18 gmheadgot=456 gmfilelock=456 gmqueued=456 gmresult=821 gmres=defer end=821exit 1 
+    git merge (3): head: confirmed by the API
+    durable group publication not confirmed
+    Tphases=pr=0 prquery=1 gitreadskip=2 refs=2 decide=2 blobapi=2 blobready=3 lintrefapi=7 lintreuse=7 lintprep=7 indexed=8 lint=9 orderstart=9 orderunknown=16 reserve=16 premerge=17 gmheadok=18 gmheadfetch=18 gmheadgot=456 gmfilelock=456 gmqueued=456 gmresult=821 gmres=defer end=821
+21:49:54 #323126 run 50499805195.1: worker failed before a decision, retained for retry
+21:49:55 #323075 run 50556350424.1: 854s head=b0b62c8431b7d5d7f5828e91b31426c53f1c51c1 dispatched_at=1797888940 verdict_started_at=1797888941 order_mode=use  Tphases=pr=0 prquery=1 gitreadskip=36 refs=36 decide=36 blobapi=36 blobready=37 lintrefapi=40 lintmiss_lockbusy=40 lintprep=101 indexed=101 lintlive=101 indexed=159 lint=159 orderstart=159 orderclear=159 reserve=159 premerge=160 gmheadok=161 gmheadfetch=161 gmheadgot=498 gmfilelock=498 gmqueued=498 gmresult=854 gmres=defer end=854exit 1 
+    git merge (3): head: confirmed by the API
+    durable group publication not confirmed
+    Tphases=pr=0 prquery=1 gitreadskip=36 refs=36 decide=36 blobapi=36 blobready=37 lintrefapi=40 lintmiss_lockbusy=40 lintprep=101 indexed=101 lintlive=101 indexed=159 lint=159 orderstart=159 orderclear=159 reserve=159 premerge=160 gmheadok=161 gmheadfetch=161 gmheadgot=498 gmfilelock=498 gmqueued=498 
+21:49:55 #323075 run 50556350424.1: worker failed before a decision, retained for retry
+21:49:57 #323170 run 50500731573.1: 746s head=57d4bf714bbfafa255bf9cd37bcacb8266eefc87 dispatched_at=1797889051 verdict_started_at=1797889051 order_mode=use  Tphases=pr=0 prquery=1 headfetchfail=31 pathverified=32 projectedfiles=32 refs=32 decide=32 blobprojected=32 lintrefapi=36 lintrecent=36 lintprep=54 indexed=54 lint=57 orderstart=57 orderunknown=71 reserve=71 premerge=71 gmheadok=72 gmheadfetch=72 gmheadgot=381 gmfilelock=381 gmqueued=381 gmresult=746 gmres=defer end=746exit 1 
+    git merge (3): head: confirmed by the API
+    durable group publication not confirmed
+    Tphases=pr=0 prquery=1 headfetchfail=31 pathverified=32 projectedfiles=32 refs=32 decide=32 blobprojected=32 lintrefapi=36 lintrecent=36 lintprep=54 indexed=54 lint=57 orderstart=57 orderunknown=71 reserve=71 premerge=71 gmheadok=72 gmheadfetch=72 gmheadgot=381 gmfilelock=381 gmqueued=381 gmresult=7
+21:49:57 #323170 run 50500731573.1: worker failed before a decision, retained for retry
+21:53:39 merger: batch-check request refused
+21:57:02 #323129 run 50500044958.1: 1200s head=c5aedf5d22fb642f798f1f0408c7a13ed93c65b1 dispatched_at=1797889022 verdict_started_at=1797889022 order_mode=use  Tphases=pr=1 prquery=1 headfetchfail=31 refs=92 decide=92 blobapi=92 blobready=93 lintrefapi=96 lintrecent=97 lintprep=117 indexed=117 lint=117 orderstart=117 orderclear=118 reserve=118 premerge=120 gmheadok=120 gmheadfetch=120 gmheadgot=766 gmfilelock=766 gmqueued=766 gmrefsfetch=830 gmrefsheads=2 gmrefsfail=920 gmlead=922 gmleadreqs=1 gmleadrefs=942 gmmainlocal=943 gmleadlocal=1 gmleadfile=0 gmleadgh=0 gmleadfetch=943 gmlead=1068 gmleadreqs=1 gmleadrefs=1088 gmleadlocal=1 gmleadfile=0 gmleadgh=0 gmghfetch=1088 gmghgot=1089 gmleadfetch=1089 end=1200exit 124 
+    Tphases=pr=1 prquery=1 headfetchfail=31 refs=92 decide=92 blobapi=92 blobready=93 lintrefapi=96 lintrecent=97 lintprep=117 indexed=117 lint=117 orderstart=117 orderclear=118 reserve=118 premerge=120 gmheadok=120 gmheadfetch=120 gmheadgot=766 gmfilelock=766 gmqueued=766 gmrefsfetch=830 gmrefsheads=2 
+21:57:03 #323129 run 50500044958.1: worker failed before a decision, retained for retry
+22:05:32 queue: 14 runs still held for a flagged statement (nothing changed on main since their hold), not dispatched
+22:05:38 merger: batch-check request refused
+22:05:43 #333331 run 50904348965.1: 1s head=13674dc560abd62deee5fca63a70523229ee10e5 dispatched_at=1797890741 verdict_started_at=1797890742 order_mode=use  Tphases=pr=0 end=1exit 0 skip: stale
+22:06:16 #333321 run 50903488367.1: 33s head=2f2fb57064513fb5fa1f69027673517297e76055 dispatched_at=1797890741 verdict_started_at=1797890743 order_mode=use  Tphases=pr=0 headfetchfail=30 gitreadreskip=30 refs=31 decide=31 lint=31 end=33exit 0 
+22:06:18 #333334 run 50905901833.1: 33s head=ede8c631f3f73817ddca52ba13027c5d3fa2d713 dispatched_at=1797890743 verdict_started_at=1797890744 order_mode=use  Tphases=pr=0 headfetchfail=31 gitreadreskip=31 refs=31 decide=32 lint=32 end=33exit 0 
+22:06:19 #333335 run 50909635500.1: 33s head=79be30e56d3ccb17cad142ba32d40916318390b3 dispatched_at=1797890744 verdict_started_at=1797890745 order_mode=use  Tphases=pr=0 headfetchfail=31 gitreadreskip=31 refs=31 decide=31 lint=31 end=32exit 0 
+22:06:22 #333344 run 50906738692.1: 4s head=2b8aa0e45be0658c1935f29458b89af910a7038f dispatched_at=1797890777 verdict_started_at=1797890778 order_mode=use  Tphases=pr=0 gitreadskip=1 refs=2 decide=2 lint=2 end=4exit 0 
+22:06:22 #333346 run 50907938520.1: 4s head=9a56de8c91fc2c197105f2571180d9b6e48b75c1 dispatched_at=1797890777 verdict_started_at=1797890778 order_mode=use  Tphases=pr=0 gitreadskip=1 refs=2 decide=2 lint=3 end=4exit 0 
+22:07:08 #323023 run 50497799526.1: 47s head=c4216d2097def48b1e3ff6c7f06d422e181605c3 dispatched_at=1797890780 verdict_started_at=1797890781 order_mode=use  Tphases=pr=0 prquery=1 gitreadskip=46 refs=46 decide=46 blobapi=46 end=47exit 1 
+    gh: gitmon refuses to schedule us: fail-fast:network For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service). (HTTP 429)
+    Tphases=pr=0 prquery=1 gitreadskip=46 refs=46 decide=46 blobapi=46 end=47
+22:07:08 #323023 run 50497799526.1: worker failed before a decision, retained for retry
+22:07:12 #329809 run 50906310713.1: 93s head=75d46d56d96061b96c3425edbf9afc08688dc31a dispatched_at=1797890738 verdict_started_at=1797890739 order_mode=use  Tphases=pr=0 headfetchfail=31 refs=92 decide=92 lint=92 end=93exit 0 
+22:07:13 #333194 run 50906033981.1: 94s head=a9bcb3d48f9cce6a7970d5e1c2bc143156dc49be dispatched_at=1797890738 verdict_started_at=1797890739 order_mode=use  Tphases=pr=0 headfetchfail=32 refs=92 decide=93 lint=93 end=94exit 0 
+22:07:13 #323066 run 50638359975.1: 3s head=defd78bce2f51d750de60d2adebab300026d2661 dispatched_at=1797890830 verdict_started_at=1797890830 order_mode=use  Tphases=pr=0 prquery=1 gitreadskip=2 refs=2 decide=3 blobapi=3 end=3exit 1 
+    gh: gitmon refuses to schedule us: fail-fast:network For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service). (HTTP 429)
+    Tphases=pr=0 prquery=1 gitreadskip=2 refs=2 decide=3 blobapi=3 end=3
+22:07:13 #323066 run 50638359975.1: worker failed before a decision, retained for retry
+22:07:22 queue: 14 runs still held for a flagged statement (nothing changed on main since their hold), not dispatched
+22:07:50 #318846 run 50437619607.1: 93s head=68a78174899b2b4146d36a5009d61d83c5a0ce2b dispatched_at=1797890777 verdict_started_at=1797890777 order_mode=use  Tphases=pr=0 prquery=1 gitreadprobe=2 headfetchfail=32 refs=92 decide=93 blobapi=93 end=93exit 1 
+    gh: gitmon refuses to schedule us: fail-fast:network For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service). (HTTP 429)
+    Tphases=pr=0 prquery=1 gitreadprobe=2 headfetchfail=32 refs=92 decide=93 blobapi=93 end=93
+22:07:51 #318846 run 50437619607.1: worker failed before a decision, retained for retry
+22:08:06 #201386 run 47584351564.1: 2s head=1032d39ecda20956b7099619d052c7b88a3a9432 dispatched_at=1797890884 verdict_started_at=1797890884 order_mode=use  Tphases=pr=0 prfallback=1 end=2exit 0 skip: stale
+22:08:33 #333361 run 50909688913.1: 40s head=96b581ac93d6d801ac232f72f246b9993080edc6 dispatched_at=1797890872 verdict_started_at=1797890873 order_mode=use  Tphases=pr=0 gitreadskip=37 refs=37 decide=38 lint=38 end=39exit 0 
+22:08:37 #333340 run 50906030012.1: 139s head=1d91ae57c4785e0aff8d293278ba2f9f2e98ced9 dispatched_at=1797890777 verdict_started_at=1797890778 order_mode=use  Tphases=pr=0 gitreadcontrol=46 headfetchfail=76 refs=137 decide=137 lint=137 end=139exit 0 
+22:09:58 #323185 run 50500762269.1: 89s head=546eeacaa55719f7d2024b76256e870384e2fd8d dispatched_at=1797890908 verdict_started_at=1797890909 order_mode=use  Tphases=pr=0 prquery=1 gitreadskip=1 refs=2 decide=2 blobapi=2 blobready=3 lintrefapi=7 lintreuse=7 lintprep=49 indexed=50 lint=51 earlyonmain=51 premerge=51 end=89exit 0 already on main
+22:10:09 #323262 run 50502000161.1: 4s head=b016b4789c528f74bc27e293bc1289e026edc19f dispatched_at=1797891004 verdict_started_at=1797891005 order_mode=use  Tphases=pr=0 prquery=1 gitreadskip=2 refs=3 decide=4 blobapi=4 end=4exit 1 
+    gh: gitmon refuses to schedule us: fail-fast:network For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service). (HTTP 429)
+    Tphases=pr=0 prquery=1 gitreadskip=2 refs=3 decide=4 blobapi=4 end=4
+22:10:09 #323262 run 50502000161.1: worker failed before a decision, retained for retry
+22:10:21 #323052 run 50498100781.1: 237s head=b0b96606155210ec2ba14392d4dfa2316131ae85 dispatched_at=1797890783 verdict_started_at=1797890784 order_mode=use group commit: 1 merges fetch=20.712777522s build=.800720190s push=18.421391220s builder=index live=api ordinary-early=0s prebuilt=0 slot=6 requests=1 Tphases=pr=0 prquery=1 gitreadskip=12 refs=13 decide=13 blobapi=13 blobready=14 lintrefapi=18 lintreuse=18 lintprep=19 indexed=20 lint=20 orderstart=20 orderunknown=131 reserve=131 premerge=132 gmheadok=134 gmheadfetch=134 gmheadgot=196 gmfilelock=196 gmqueued=196 gmlead=197 gmleadreqs=1 gmleadrefs=217 gmleadlocal=1 gmleadfile=0 gmleadgh=0 gmleadfetch=217 gmleadpushed=237 gmleadok=1 gmleadrule=0 gmleadalone=0 gmleadkept=0 gmresult=237 gmres=ok merged=237 end=237exit 0 merged by git
+22:10:37 merger: batch-check request refused
+22:10:42 queue: 14 runs still held for a flagged statement (nothing changed on main since their hold), not dispatched
+22:10:58 #318846 run 50437619607.1: 138s head=68a78174899b2b4146d36a5009d61d83c5a0ce2b dispatched_at=1797890919 verdict_started_at=1797890920 order_mode=use  Tphases=pr=0 prquery=1 gitreadskip=2 refs=3 decide=3 blobapi=3 blobready=4 lintrefapi=8 lintreuse=8 lintprep=10 indexed=10 lint=11 orderstart=11 orderunknown=44 reserve=44 premerge=46 gmheadok=47 gmheadfetch=47 gmheadgot=138 end=138exit 1 
+    git merge (1): head: confirmed by the API
+    the file is not in the head
+    Tphases=pr=0 prquery=1 gitreadskip=2 refs=3 decide=3 blobapi=3 blobready=4 lintrefapi=8 lintreuse=8 lintprep=10 indexed=10 lint=11 orderstart=11 orderunknown=44 reserve=44 premerge=46 gmheadok=47 gmheadfetch=47 gmheadgot=138 end=138
+22:10:58 #318846 run 50437619607.1: worker failed before a decision, retained for retry
+22:11:25 #323066 run 50638359975.1: 91s head=defd78bce2f51d750de60d2adebab300026d2661 dispatched_at=1797890993 verdict_started_at=1797890994 order_mode=use  Tphases=pr=0 prquery=0 gitreadprobe=0 headfetchfail=30 refs=91 decide=91 blobapi=91 end=91exit 1 
+    gh: gitmon refuses to schedule us: fail-fast:network For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service). (HTTP 429)
+    Tphases=pr=0 prquery=0 gitreadprobe=0 headfetchfail=30 refs=91 decide=91 blobapi=91 end=91
+22:11:25 #323066 run 50638359975.1: worker failed before a decision, retained for retry
+22:12:12 #318990 run 50437578845.1: 353s head=3fdfc5b095c35c8dc6e3186c11f1c899349ce528 dispatched_at=1797890778 verdict_started_at=1797890779 order_mode=use  Tphases=pr=0 prquery=1 gitreadcontrol=46 headfetchfail=76 pathverified=77 projectedfiles=77 refs=77 decide=77 blobprojected=78 lintrefapi=81 lintreuse=81 lintprep=83 indexed=83 lint=85 orderstart=85 orderunknown=136 reserve=136 premerge=137 gmheadok=139 gmheadfetch=139 gmheadgot=353 end=353exit 1 
+    git merge (1): head: confirmed by the API
+    the file is not in the head
+    Tphases=pr=0 prquery=1 gitreadcontrol=46 headfetchfail=76 pathverified=77 projectedfiles=77 refs=77 decide=77 blobprojected=78 lintrefapi=81 lintreuse=81 lintprep=83 indexed=83 lint=85 orderstart=85 orderunknown=136 reserve=136 premerge=137 gmheadok=139 gmheadfetch=139 gmheadgot=353 end=353
+22:12:12 #318990 run 50437578845.1: worker failed before a decision, retained for retry
+22:14:51 #318846 run 50437619607.1: 156s head=68a78174899b2b4146d36a5009d61d83c5a0ce2b dispatched_at=1797891134 verdict_started_at=1797891135 order_mode=use  Tphases=pr=0 prquery=0 gitreadprobe=1 headfetchfail=31 refs=92 decide=92 blobapi=92 blobready=93 lintrefapi=96 lintmiss_stale=96 end=156exit 1 
+    slot clean: 3 files, 127 MB, 0 leftover lock/tmp
+    Tphases=pr=0 prquery=0 gitreadprobe=1 headfetchfail=31 refs=92 decide=92 blobapi=92 blobready=93 lintrefapi=96 lintmiss_stale=96 end=156
+22:14:51 #318846 run 50437619607.1: worker failed before a decision, retained for retry
+22:15:16 #323267 run 50513436697.1: 305s head=462bd0412ff6e04bc4b5822211ad4756b75eb5fe dispatched_at=1797891011 verdict_started_at=1797891011 order_mode=use  Tphases=pr=0 prquery=1 gitreadskip=2 pathverified=3 projectedfiles=3 refs=3 decide=3 blobprojected=3 lintreuse=4 lintprep=4 indexed=5 lint=5 orderstart=5 orderstop=305 end=305exit 1 
+    filing order: still waiting after 300s for 1 earlier review(s); retried later
+    Tphases=pr=0 prquery=1 gitreadskip=2 pathverified=3 projectedfiles=3 refs=3 decide=3 blobprojected=3 lintreuse=4 lintprep=4 indexed=5 lint=5 orderstart=5 orderstop=305 end=305
+22:15:16 #323267 run 50513436697.1: worker failed before a decision, retained for retry
+22:15:51 #323273 run 50502182574.1: 326s head=0c871c3e0f14807b15f73eec0b27e9280e59510f dispatched_at=1797891024 verdict_started_at=1797891025 order_mode=use  Tphases=pr=0 prquery=0 gitreadskip=0 refs=1 decide=1 blobapi=1 blobready=3 lintrefapi=6 lintrecent=6 lintprep=25 indexed=25 lint=26 orderstart=26 orderstop=326 end=326exit 1 
+    filing order: still waiting after 300s for 1 earlier review(s); retried later
+    Tphases=pr=0 prquery=0 gitreadskip=0 refs=1 decide=1 blobapi=1 blobready=3 lintrefapi=6 lintrecent=6 lintprep=25 indexed=25 lint=26 orderstart=26 orderstop=326 end=326
+22:15:51 #323273 run 50502182574.1: worker failed before a decision, retained for retry
+22:16:18 merger: batch-check requested (last run started 149 min ago)
+22:16:26 #323310 run 50503215299.1: 299s head=46b0fca3fe313a96b6383bab3c9720dc20a5cfa2 dispatched_at=1797891086 verdict_started_at=1797891087 order_mode=use  Tphases=pr=0 prquery=1 gitreadcontrol=24 headfetchfail=54 refs=115 decide=115 blobapi=115 blobready=115 lintrefapi=119 lintmiss_stale=119 lintprep=179 indexed=179 lintlive=179 end=299exit 1 
+    lint ran on a tree that is not live main's, and GitHub read failed or timed out for live main: no verdict, retried later
+    Tphases=pr=0 prquery=1 gitreadcontrol=24 headfetchfail=54 refs=115 decide=115 blobapi=115 blobready=115 lintrefapi=119 lintmiss_stale=119 lintprep=179 indexed=179 lintlive=179 end=299
+22:16:26 #323310 run 50503215299.1: worker failed before a decision, retained for retry
+22:16:34 queue: 14 runs still held for a flagged statement (nothing changed on main since their hold), not dispatched
+22:16:52 #323066 run 50638359975.1: 92s head=defd78bce2f51d750de60d2adebab300026d2661 dispatched_at=1797891319 verdict_started_at=1797891319 order_mode=use  Tphases=pr=0 prquery=1 gitreadprobe=1 headfetchfail=31 refs=92 decide=92 blobapi=92 end=92exit 1 
+    gh: gitmon refuses to schedule us: fail-fast:network For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service). (HTTP 429)
+    Tphases=pr=0 prquery=1 gitreadprobe=1 headfetchfail=31 refs=92 decide=92 blobapi=92 end=92
+22:16:52 #323066 run 50638359975.1: worker failed before a decision, retained for retry
+22:17:00 #318846 run 50437619607.1: 66s head=68a78174899b2b4146d36a5009d61d83c5a0ce2b dispatched_at=1797891354 verdict_started_at=1797891354 order_mode=use  Tphases=pr=0 prquery=0 gitreadskip=1 refs=2 decide=2 blobapi=2 blobready=2 lintrefapi=6 lintmiss_stale=6 end=66exit 1 
+    Tphases=pr=0 prquery=0 gitreadskip=1 refs=2 decide=2 blobapi=2 blobready=2 lintrefapi=6 lintmiss_stale=6 end=66
+22:17:00 #318846 run 50437619607.1: worker failed before a decision, retained for retry
+22:17:04 #323273 run 50502182574.1: 2s head=0c871c3e0f14807b15f73eec0b27e9280e59510f dispatched_at=1797891422 verdict_started_at=1797891422 order_mode=use  Tphases=pr=0 prquery=1 gitreadskip=1 refs=2 decide=2 blobapi=2 end=2exit 1 
+    gh: gitmon refuses to schedule us: fail-fast:network For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service). (HTTP 429)
+    Tphases=pr=0 prquery=1 gitreadskip=1 refs=2 decide=2 blobapi=2 end=2
+22:17:04 #323273 run 50502182574.1: worker failed before a decision, retained for retry
+22:17:59 #323243 run 50501010141.1: 529s head=3d758adecfcfa8789497bb48ab5777fb8f7de81d dispatched_at=1797890950 verdict_started_at=1797890950 order_mode=use group commit: 13 merges fetch=30.469633853s build=2.534963955s push=35.422732281s builder=group live=api main=local slot-batch=12 ordinary-early=0s prebuilt=0 slot=16 requests=13 Tphases=pr=1 prquery=2 gitreadskip=3 refs=4 decide=5 blobapi=5 blobready=6 lintrefapi=11 lintreuse=11 lintprep=52 indexed=52 lint=52 orderstart=52 orderclear=52 reserve=52 premerge=53 gmheadok=53 gmheadfetch=53 gmheadgot=185 gmfilelock=185 gmqueued=185 gmlead=460 gmleadreqs=13 gmleadrefs=481 gmmainlocal=482 gmleadlocal=1 gmslotfetch=482 gmslotlimit=60 gmslotfast=1 gmslotgot=490 gmleadslot=12 gmleadgh=0 gmleadfetch=490 gmleadpushed=528 gmleadok=13 gmleadrule=0 gmleadalone=0 gmleadkept=0 gmresult=528 gmres=ok merged=528 end=529exit 0 merged by git
+22:17:59 #323029 run 50498025201.1: 698s head=56f2cf671d4c471a378dbd5c2cc800a5d8ae738b dispatched_at=1797890780 verdict_started_at=1797890781 order_mode=use  Tphases=pr=0 prquery=1 gitreadskip=1 pathverified=2 projectedfiles=2 refs=2 decide=2 blobprojected=2 lintrefapi=6 lintreuse=6 lintprep=49 indexed=49 lint=58 orderstart=58 orderunknown=134 reserve=134 premerge=135 gmheadok=136 gmheadfetch=136 gmheadgot=209 gmfilelock=209 gmqueued=210 gmrefsfetch=309 gmrefsheads=8 gmrefsfail=399 gmlead=420 gmleadreqs=10 gmleadrefs=440 gmleadlocal=1 gmslotfetch=441 gmslotlimit=60 gmslotfast=1 gmslotgot=449 gmleadslot=9 gmleadgh=0 gmghfetch=449 gmghfail=539 gmresult=697 gmres=ok merged=697 end=698exit 0 merged by git
+22:17:59 #323241 run 50501215531.1: 549s head=d1e8f69f8d3f7268700d23015b9c9ae8238f0b9d dispatched_at=1797890929 verdict_started_at=1797890930 order_mode=use  Tphases=pr=0 prquery=1 gitreadskip=1 pathverified=2 projectedfiles=2 refs=2 decide=2 blobprojected=2 lintreuse=3 lintprep=50 indexed=51 lint=60 orderstart=60 orderclear=60 reserve=60 premerge=61 gmheadok=61 gmheadfetch=61 gmheadgot=159 gmfilelock=159 gmqueued=159 gmresult=548 gmres=ok merged=548 end=549exit 0 merged by git
+22:17:59 #323077 run 50575415659.1: 647s head=9dbe0366d9d88303aed0938e46758db272abdf47 dispatched_at=1797890832 verdict_started_at=1797890832 order_mode=use  Tphases=pr=0 prquery=1 gitreadskip=1 refs=2 decide=2 blobapi=2 blobready=3 lintrefapi=6 lintreuse=6 lintprep=50 indexed=51 lint=51 orderstart=51 orderunknown=83 reserve=83 premerge=84 gmheadok=85 gmheadfetch=85 gmheadgot=153 gmfilelock=153 gmqueued=153 gmresult=646 gmres=ok merged=646 end=647exit 0 merged by git
+22:17:59 #323126 run 50499805195.1: 645s head=5e45832ccec2773a697e6cd014d4f128b4e4d60a dispatched_at=1797890834 verdict_started_at=1797890834 order_mode=use  Tphases=pr=1 prquery=1 gitreadprobe=38 headfetchfail=68 refs=130 decide=131 blobapi=131 blobready=132 lintreuse=133 lintprep=136 indexed=140 lint=144 orderstart=144 orderclear=145 reserve=145 premerge=146 gmheadok=147 gmheadfetch=147 gmheadgot=345 gmfilelock=345 gmqueued=345 gmresult=644 gmres=ok merged=644 end=645exit 0 merged by git
+22:18:02 #323078 run 50556339205.1: 650s head=7508990af1ff2f313e664998032b5f2dfdbbdedf dispatched_at=1797890832 verdict_started_at=1797890832 order_mode=use  Tphases=pr=0 prquery=1 gitreadskip=1 refs=2 decide=2 blobapi=2 blobready=2 lintreuse=3 lintprep=47 indexed=47 lint=47 orderstart=48 orderunknown=82 reserve=82 premerge=83 gmheadok=85 gmheadfetch=85 gmheadgot=152 gmfilelock=152 gmqueued=153 gmresult=648 gmres=ok merged=648 end=649exit 0 merged by git
+22:18:02 #323075 run 50556350424.1: 652s head=b0b62c8431b7d5d7f5828e91b31426c53f1c51c1 dispatched_at=1797890830 verdict_started_at=1797890830 order_mode=use  Tphases=pr=1 prquery=1 gitreadskip=1 refs=2 decide=2 blobapi=2 blobready=3 lintrefapi=6 lintreuse=6 lintprep=51 indexed=51 lint=51 orderstart=52 orderunknown=85 reserve=85 premerge=86 gmheadok=87 gmheadfetch=87 gmheadgot=156 gmfilelock=156 gmqueued=156 gmresult=651 gmres=ok merged=651 end=652exit 0 merged by git
+22:18:02 #323170 run 50500731573.1: 595s head=57d4bf714bbfafa255bf9cd37bcacb8266eefc87 dispatched_at=1797890886 verdict_started_at=1797890887 order_mode=use  Tphases=pr=0 prquery=1 gitreadcontrol=1 headfetchfail=31 pathverified=32 projectedfiles=32 refs=32 decide=32 blobprojected=33 lintrefapi=36 lintreuse=36 lintprep=78 indexed=80 lint=84 orderstart=84 orderclear=84 reserve=84 premerge=85 gmheadok=87 gmheadfetch=87 gmheadgot=354 gmfilelock=354 gmqueued=354 gmresult=594 gmres=ok merged=594 end=595exit 0 merged by git
+22:18:04 #323023 run 50497799526.1: 564s head=c4216d2097def48b1e3ff6c7f06d422e181605c3 dispatched_at=1797890919 verdict_started_at=1797890920 order_mode=use  Tphases=pr=0 prquery=1 gitreadskip=2 refs=3 decide=3 blobapi=3 blobready=4 lintrefapi=7 lintreuse=7 lintprep=9 indexed=9 lint=9 orderstart=9 orderunknown=44 reserve=45 premerge=46 gmheadok=47 gmheadfetch=47 gmheadgot=132 gmfilelock=132 gmqueued=132 gmresult=562 gmres=ok merged=562 end=564exit 0 merged by git
+22:18:04 #323061 run 50638332138.1: 700s head=a79f9f6b57d3a951c45408696605253c997d05c6 dispatched_at=1797890784 verdict_started_at=1797890784 order_mode=use  Tphases=pr=0 prquery=1 gitreadskip=12 pathverified=13 projectedfiles=13 refs=13 decide=13 blobprojected=14 lintrefapi=17 lintreuse=17 lintprep=18 indexed=19 lint=21 orderstart=21 orderunknown=131 reserve=131 premerge=132 gmheadok=133 gmheadfetch=133 gmheadgot=233 gmfilelock=233 gmqueued=233 gmresult=699 gmres=ok merged=699 end=700exit 0 merged by git
+22:18:04 #323129 run 50500044958.1: 650s head=c5aedf5d22fb642f798f1f0408c7a13ed93c65b1 dispatched_at=1797890834 verdict_started_at=1797890834 order_mode=use  Tphases=pr=0 prquery=1 gitreadskip=1 refs=3 decide=3 blobapi=3 blobready=4 lintrefapi=8 lintreuse=8 lintprep=9 indexed=9 lint=9 orderstart=10 orderunknown=129 reserve=129 premerge=131 gmheadok=133 gmheadfetch=133 gmheadgot=283 gmfilelock=283 gmqueued=283 gmresult=648 gmres=ok merged=648 end=649exit 0 merged by git
+22:18:04 #323266 run 50535809498.1: 475s head=e0cfe70e43a99047e33d191ba19c820f72670554 dispatched_at=1797891009 verdict_started_at=1797891009 order_mode=use  Tphases=pr=0 prquery=1 gitreadskip=1 refs=2 decide=2 blobapi=2 blobready=3 lintreuse=3 lintprep=24 indexed=24 lint=26 orderstart=26 orderunknown=76 reserve=76 premerge=77 gmheadok=77 gmheadfetch=77 gmheadgot=304 gmfilelock=304 gmqueued=304 gmresult=474 gmres=ok merged=474 end=475exit 0 merged by git
+22:18:04 #323079 run 50556685730.1: 650s head=367a67eed96951f4134c3b5213d06bea5b2a3015 dispatched_at=1797890834 verdict_started_at=1797890834 order_mode=use  Tphases=pr=0 prquery=2 gitreadskip=39 refs=40 decide=41 blobapi=41 blobready=41 lintrefapi=45 lintreuse=45 lintprep=47 indexed=47 lint=47 orderstart=47 orderunknown=81 reserve=81 premerge=83 gmheadok=84 gmheadfetch=84 gmheadgot=519 gmfilelock=519 gmqueued=519 gmresult=649 gmres=ok merged=649 end=650exit 0 merged by git
+22:18:05 #323066 run 50638359975.1: 4s head=defd78bce2f51d750de60d2adebab300026d2661 dispatched_at=1797891480 verdict_started_at=1797891481 order_mode=use  Tphases=pr=0 prquery=1 gitreadskip=2 refs=3 decide=4 blobapi=4 end=4exit 1 
+    slot clean: 3 files, 93 MB, 0 leftover lock/tmp
+    gh: gitmon refuses to schedule us: fail-fast:network For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service). (HTTP 429)
+    Tphases=pr=0 prquery=1 gitreadskip=2 refs=3 decide=4 blobapi=4 end=4
+22:18:05 #323066 run 50638359975.1: worker failed before a decision, retained for retry
+22:18:08 #323351 run 50503130613.1: 7s head=47e4dd8978239cde48d4cc1fdad87ddad11b17a1 dispatched_at=1797891480 verdict_started_at=1797891481 order_mode=use  Tphases=pr=0 prquery=1 gitreadskip=5 refs=6 decide=6 blobapi=6 end=7exit 1 
+    slot clean: 6 files, 290 MB, 0 leftover lock/tmp
+    gh: haproxy queue timeout For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service). (HTTP 429)
+    Tphases=pr=0 prquery=1 gitreadskip=5 refs=6 decide=6 blobapi=6 end=7
+22:18:08 #323351 run 50503130613.1: worker failed before a decision, retained for retry
+22:18:19 #323367 run 50503952992.1: 12s head=2af1c90a46db410f744255c8747fd574d9c04e31 dispatched_at=1797891487 verdict_started_at=1797891487 order_mode=use  Tphases=pr=0 prfallback=8 gitreadskip=10 refs=11 decide=11 blobapi=11 end=12exit 1 
+    gh: gitmon refuses to schedule us: fail-fast:network For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service). (HTTP 429)
+    Tphases=pr=0 prfallback=8 gitreadskip=10 refs=11 decide=11 blobapi=11 end=12
+22:18:19 #323367 run 50503952992.1: worker failed before a decision, retained for retry
+22:18:20 #323370 run 50503962516.1: 11s head=ebc27dcc185ad481d31ca831959b90217ed76fa5 dispatched_at=1797891488 verdict_started_at=1797891489 order_mode=use  Tphases=pr=0 prfallback=8 end=10exit 0 
+22:18:29 #318990 run 50437578845.1: 216s head=3fdfc5b095c35c8dc6e3186c11f1c899349ce528 dispatched_at=1797891293 verdict_started_at=1797891293 order_mode=use  Tphases=pr=0 prquery=1 gitreadcontrol=1 headfetchfail=31 pathverified=32 projectedfiles=32 refs=32 decide=32 blobprojected=32 lintrefapi=36 lintmiss_stale=36 lintprep=96 indexed=96 lintlive=96 end=216exit 1 
+    lint ran on a tree that is not live main's, and GitHub read failed or timed out for live main: no verdict, retried later
+    Tphases=pr=0 prquery=1 gitreadcontrol=1 headfetchfail=31 pathverified=32 projectedfiles=32 refs=32 decide=32 blobprojected=32 lintrefapi=36 lintmiss_stale=36 lintprep=96 indexed=96 lintlive=96 end=216
+22:18:29 #318990 run 50437578845.1: worker failed before a decision, retained for retry
+22:19:53 #323380 run 50503410899.1: 104s head=3f3a7ad741488353b24dea6f2cb9db01206e02d7 dispatched_at=1797891488 verdict_started_at=1797891489 order_mode=use  Tphases=pr=0 prfallback=8 gitreadcontrol=13 headfetchfail=43 refs=103 decide=103 blobapi=103 end=104exit 1 
+    slot clean: 3 files, 123 MB, 0 leftover lock/tmp
+    gh: gitmon refuses to schedule us: fail-fast:network For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service). (HTTP 429)
+    Tphases=pr=0 prfallback=8 gitreadcontrol=13 headfetchfail=43 refs=103 decide=103 blobapi=103 end=104
+22:19:53 #323380 run 50503410899.1: worker failed before a decision, retained for retry
+22:21:22 queue: 14 runs still held for a flagged statement (nothing changed on main since their hold), not dispatched
+22:21:28 #333355 run 50909273785.1: 93s head=1975dc822d64892d8fa8452166a02aacbb8f435f dispatched_at=1797891594 verdict_started_at=1797891595 order_mode=use  Tphases=pr=0 gitreadprobe=1 headfetchfail=31 refs=92 decide=92 lint=92 end=93exit 0 
+22:21:30 #333364 run 50909834328.1: 1s head=ca0b24112b939dc52f305ced293394fe22b8e3f4 dispatched_at=1797891688 verdict_started_at=1797891689 order_mode=use  Tphases=pr=0 end=1exit 0 
+22:23:07 #333372 run 50910762281.1: 93s head=ab02c236539dc85d7f55aa2be0f80e98ad97241a dispatched_at=1797891693 verdict_started_at=1797891694 order_mode=use  Tphases=pr=0 gitreadprobe=1 headfetchfail=31 refs=92 decide=92 lint=92 end=93exit 0 
+22:23:27 #323381 run 50503653513.1: 318s head=b2fc49f19e60fbd02889de1660f5eab10d656abc dispatched_at=1797891488 verdict_started_at=1797891489 order_mode=use  Tphases=pr=0 prquery=0 gitreadskip=1 refs=9 decide=9 blobapi=9 blobready=10 lintrefapi=14 lintrecent=14 lintprep=15 indexed=15 lint=18 orderstart=18 orderstop=318 end=318exit 1 
+    slot clean: 3 files, 80 MB, 0 leftover lock/tmp
+    filing order: still waiting after 300s for 2 earlier review(s); retried later
+    Tphases=pr=0 prquery=0 gitreadskip=1 refs=9 decide=9 blobapi=9 blobready=10 lintrefapi=14 lintrecent=14 lintprep=15 indexed=15 lint=18 orderstart=18 orderstop=318 end=318
+22:23:27 #323381 run 50503653513.1: worker failed before a decision, retained for retry
+22:23:31 #323364 run 50503913187.1: 327s head=dc3fa266ce6adac5b8e4ff105700aab0c6caa394 dispatched_at=1797891483 verdict_started_at=1797891484 order_mode=use  Tphases=pr=0 prfallback=8 gitreadskip=12 refs=18 decide=19 blobapi=19 blobready=20 lintrefapi=23 lintrecent=24 lintprep=25 indexed=25 lint=27 orderstart=27 orderstop=327 end=327exit 1 
+    slot clean: 3 files, 127 MB, 0 leftover lock/tmp
+    filing order: still waiting after 300s for 1 earlier review(s); retried later
+    Tphases=pr=0 prfallback=8 gitreadskip=12 refs=18 decide=19 blobapi=19 blobready=20 lintrefapi=23 lintrecent=24 lintprep=25 indexed=25 lint=27 orderstart=27 orderstop=327 end=327
+22:23:31 #323364 run 50503913187.1: worker failed before a decision, retained for retry
+22:23:32 #323361 run 50503940716.1: 328s head=a615858126f1a4583d7054e536e7a3fdf841e60d dispatched_at=1797891483 verdict_started_at=1797891484 order_mode=use  Tphases=pr=0 prfallback=8 gitreadskip=11 refs=12 decide=13 blobapi=13 blobready=14 lintrefapi=18 lintrecent=18 lintprep=19 indexed=19 lint=28 orderstart=28 orderstop=328 end=328exit 1 
+    slot clean: 3 files, 127 MB, 0 leftover lock/tmp
+    filing order: still waiting after 300s for 1 earlier review(s); retried later
+    Tphases=pr=0 prfallback=8 gitreadskip=11 refs=12 decide=13 blobapi=13 blobready=14 lintrefapi=18 lintrecent=18 lintprep=19 indexed=19 lint=28 orderstart=28 orderstop=328 end=328
+22:23:32 #323361 run 50503940716.1: worker failed before a decision, retained for retry
+22:23:34 #323365 run 50510195777.1: 327s head=f52c3b4a584bdacc9b45e8365f86461de0de7a3e dispatched_at=1797891487 verdict_started_at=1797891487 order_mode=use  Tphases=pr=0 prfallback=8 gitreadskip=10 refs=15 decide=16 blobapi=16 blobready=16 lintrefapi=20 lintrecent=21 lintprep=22 indexed=22 lint=26 orderstart=26 orderstop=326 end=326exit 1 
+    slot clean: 3 files, 127 MB, 0 leftover lock/tmp
+    filing order: still waiting after 300s for 1 earlier review(s); retried later
+    Tphases=pr=0 prfallback=8 gitreadskip=10 refs=15 decide=16 blobapi=16 blobready=16 lintrefapi=20 lintrecent=21 lintprep=22 indexed=22 lint=26 orderstart=26 orderstop=326 end=326
+22:23:34 #323365 run 50510195777.1: worker failed before a decision, retained for retry
+22:23:45 #323384 run 50503906002.1: 323s head=7b0cd265eb90362d292398e38069651cf0712449 dispatched_at=1797891501 verdict_started_at=1797891502 order_mode=use  Tphases=pr=0 prfallback=7 gitreadskip=9 refs=10 decide=10 blobapi=10 blobready=11 lintrefapi=14 lintrecent=15 lintprep=16 indexed=16 lint=23 orderstart=23 orderstop=323 end=323exit 1 
+    slot clean: 3 files, 92 MB, 0 leftover lock/tmp
+    filing order: still waiting after 300s for 1 earlier review(s); retried later
+    Tphases=pr=0 prfallback=7 gitreadskip=9 refs=10 decide=10 blobapi=10 blobready=11 lintrefapi=14 lintrecent=15 lintprep=16 indexed=16 lint=23 orderstart=23 orderstop=323 end=323
+22:23:45 #323384 run 50503906002.1: worker failed before a decision, retained for retry
+22:23:48 #323351 run 50503130613.1: 2s head=47e4dd8978239cde48d4cc1fdad87ddad11b17a1 dispatched_at=1797891826 verdict_started_at=1797891826 order_mode=use  Tphases=pr=0 prquery=1 gitreadskip=1 refs=2 decide=2 blobapi=2 end=2exit 1 
+    slot clean: 4 files, 1 MB, 0 leftover lock/tmp
+    gh: gitmon refuses to schedule us: fail-fast:network For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service). (HTTP 429)
+    Tphases=pr=0 prquery=1 gitreadskip=1 refs=2 decide=2 blobapi=2 end=2
+22:23:48 #323351 run 50503130613.1: worker failed before a decision, retained for retry
+22:24:06 #323383 run 50503928155.1: 344s head=46d93d82996883d7f4bb29dd4e95a1d6827cb776 dispatched_at=1797891501 verdict_started_at=1797891502 order_mode=use  Tphases=pr=0 prquery=3 gitreadprobe=3 headfetchfail=33 pathverified=34 projectedfiles=34 refs=34 decide=34 blobprojected=34 lintrefapi=38 lintrecent=38 lintprep=39 indexed=39 lint=44 orderstart=44 orderstop=344 end=344exit 1 
+    filing order: still waiting after 300s for 1 earlier review(s); retried later
+    Tphases=pr=0 prquery=3 gitreadprobe=3 headfetchfail=33 pathverified=34 projectedfiles=34 refs=34 decide=34 blobprojected=34 lintrefapi=38 lintrecent=38 lintprep=39 indexed=39 lint=44 orderstart=44 orderstop=344 end=344
+22:24:06 #323383 run 50503928155.1: worker failed before a decision, retained for retry
+22:24:42 #333380 run 50911393615.1: 94s head=939c604bfb3b826c305bc47f199745012d532f9a dispatched_at=1797891788 verdict_started_at=1797891788 order_mode=use  Tphases=pr=0 gitreadcontrol=2 headfetchfail=32 refs=92 decide=92 lint=92 end=94exit 0 
+22:24:43 #323268 run 50507596465.1: 860s head=f2beee3d84a0a328883a9c5b88419eaa93cd2a7e dispatched_at=1797891021 verdict_started_at=1797891023 order_mode=use  Tphases=pr=0 prquery=0 gitreadskip=1 pathverified=2 projectedfiles=2 refs=2 decide=2 blobprojected=2 lintrefapi=6 lintrecent=6 lintprep=6 indexed=6 lint=11 orderstart=11 orderunknown=62 reserve=62 premerge=63 gmheadok=64 gmheadfetch=64 gmheadgot=448 gmfilelock=448 gmqueued=448 gmrefsfetch=509 gmrefsheads=2 gmrefsgot=596 gmlead=635 gmleadreqs=5 gmleadrefs=657 gmleadlocal=1 gmslotfetch=657 gmslotlimit=60 gmslotfast=1 gmslotgot=660 gmleadslot=4 gmleadgh=0 gmleadfetch=660 gmresult=860 gmres=defer end=860exit 1 
+    git merge (3): head: confirmed by the API
+    group push stages: requests=5 rc=124 git-ms=open refs-ms=938 negotiate-ms=open pack-ms=- status-ms=- rounds=-
+    durable group publication not confirmed
+    Tphases=pr=0 prquery=0 gitreadskip=1 pathverified=2 projectedfiles=2 refs=2 decide=2 blobprojected=2 lintrefapi=6 lintrecent=6 lintprep=6 indexed=6 lint=11 orderstart=11 orderunknown=62 reserve=62 premerge=63 gmheadok=64 gmheadfetch=64 gmheadgot=448 gmfilelock=448 gmqueued=448 gmrefsfetch=509 gmrefs
+22:24:43 #323268 run 50507596465.1: worker failed before a decision, retained for retry
+22:24:44 #323325 run 50664755104.1: 427s head=636bb737c083e2579b36c318881db7603c85ae2d dispatched_at=1797891456 verdict_started_at=1797891457 order_mode=use  Tphases=pr=0 prquery=0 gitreadskip=0 refs=1 decide=1 blobapi=1 blobready=1 lintreuse=2 lintprep=18 indexed=18 lint=18 orderstart=18 orderunknown=61 reserve=61 premerge=62 gmheadok=63 gmheadfetch=63 gmheadgot=156 gmfilelock=156 gmqueued=156 gmresult=426 gmres=defer end=427exit 1 
+    git merge (3): head: confirmed by the API
+    durable group publication not confirmed
+    Tphases=pr=0 prquery=0 gitreadskip=0 refs=1 decide=1 blobapi=1 blobready=1 lintreuse=2 lintprep=18 indexed=18 lint=18 orderstart=18 orderunknown=61 reserve=61 premerge=62 gmheadok=63 gmheadfetch=63 gmheadgot=156 gmfilelock=156 gmqueued=156 gmresult=426 gmres=defer end=427
+22:24:44 #323325 run 50664755104.1: worker failed before a decision, retained for retry
+22:24:44 #323375 run 50503581103.1: 395s head=4ea78bb61cd074cbcbb6b99b750eb508cd7f3b37 dispatched_at=1797891488 verdict_started_at=1797891489 order_mode=use  Tphases=pr=0 prfallback=9 gitreadskip=12 refs=13 decide=13 blobapi=13 blobready=14 lintrefapi=17 lintrecent=18 lintprep=19 indexed=20 lint=28 orderstart=28 orderunknown=29 reserve=29 premerge=31 gmheadok=31 gmheadfetch=32 gmheadgot=110 gmfilelock=110 gmqueued=110 gmresult=395 gmres=defer end=395exit 1 
+    slot clean: 3 files, 140 MB, 0 leftover lock/tmp
+    git merge (3): head: confirmed by the API
+    durable group publication not confirmed
+    Tphases=pr=0 prfallback=9 gitreadskip=12 refs=13 decide=13 blobapi=13 blobready=14 lintrefapi=17 lintrecent=18 lintprep=19 indexed=20 lint=28 orderstart=28 orderunknown=29 reserve=29 premerge=31 gmheadok=31 gmheadfetch=32 gmheadgot=110 gmfilelock=110 gmqueued=110 gmresult=395 gmres=defer end=395
+22:24:44 #323375 run 50503581103.1: worker failed before a decision, retained for retry
+22:24:45 #323359 run 50503687680.1: 404s head=a020ad551e4f2bad52034a6cb29023a1fda2f1c2 dispatched_at=1797891480 verdict_started_at=1797891481 order_mode=use  Tphases=pr=0 prquery=1 gitreadskip=5 pathverified=7 projectedfiles=7 refs=7 decide=7 blobprojected=7 lintrefapi=11 lintrecent=12 lintprep=13 indexed=13 lint=20 orderstart=20 orderunknown=37 reserve=37 premerge=38 gmheadok=39 gmheadfetch=39 gmheadgot=129 gmfilelock=129 gmqueued=129 gmresult=404 gmres=defer end=404exit 1 
+    slot clean: 3 files, 133 MB, 0 leftover lock/tmp
+    git merge (3): head: confirmed by the API
+    durable group publication not confirmed
+    Tphases=pr=0 prquery=1 gitreadskip=5 pathverified=7 projectedfiles=7 refs=7 decide=7 blobprojected=7 lintrefapi=11 lintrecent=12 lintprep=13 indexed=13 lint=20 orderstart=20 orderunknown=37 reserve=37 premerge=38 gmheadok=39 gmheadfetch=39 gmheadgot=129 gmfilelock=129 gmqueued=129 gmresult=404 gmres
+22:24:45 #323359 run 50503687680.1: worker failed before a decision, retained for retry
+22:24:46 #323389 run 50504009668.1: 374s head=18a8df72965f8e792ad1825b4c336a5b01c01268 dispatched_at=1797891512 verdict_started_at=1797891512 order_mode=use  Tphases=pr=0 prfallback=5 gitreadskip=7 refs=8 decide=8 blobapi=8 blobready=8 lintrefapi=12 lintrecent=12 lintprep=14 indexed=14 lint=14 orderstart=14 orderunknown=79 reserve=79 premerge=80 gmheadok=81 gmheadfetch=81 gmheadgot=112 gmfilelock=112 gmqueued=112 gmresult=373 gmres=defer end=373exit 1 
+    git merge (3): head: confirmed by the API
+    durable group publication not confirmed
+    Tphases=pr=0 prfallback=5 gitreadskip=7 refs=8 decide=8 blobapi=8 blobready=8 lintrefapi=12 lintrecent=12 lintprep=14 indexed=14 lint=14 orderstart=14 orderunknown=79 reserve=79 premerge=80 gmheadok=81 gmheadfetch=81 gmheadgot=112 gmfilelock=112 gmqueued=112 gmresult=373 gmres=defer end=373
+22:24:46 #323389 run 50504009668.1: worker failed before a decision, retained for retry
+22:25:08 #323273 run 50502182574.1: 93s head=0c871c3e0f14807b15f73eec0b27e9280e59510f dispatched_at=1797891814 verdict_started_at=1797891815 order_mode=use  Tphases=pr=0 prquery=1 gitreadskip=1 pathverified=2 projectedfiles=2 refs=2 decide=2 blobprojected=2 lintrefapi=6 lintlocal=6 lintprep=7 indexed=7 lint=10 orderstart=10 ordersame=78 end=93exit 1 
+    slot clean: 4 files, 1 MB, 0 leftover lock/tmp
+    waiting for an older checked writer on proofs/mo-371102.lean
+    Tphases=pr=0 prquery=1 gitreadskip=1 pathverified=2 projectedfiles=2 refs=2 decide=2 blobprojected=2 lintrefapi=6 lintlocal=6 lintprep=7 indexed=7 lint=10 orderstart=10 ordersame=78 end=93
+22:25:08 #323273 run 50502182574.1: worker failed before a decision, retained for retry
+22:26:57 #318990 run 50437578845.1: 202s head=3fdfc5b095c35c8dc6e3186c11f1c899349ce528 dispatched_at=1797891814 verdict_started_at=1797891815 order_mode=use  Tphases=pr=0 prquery=0 gitreadcontrol=1 headfetchfail=31 pathverified=32 projectedfiles=32 refs=32 decide=32 blobprojected=32 lintrefapi=36 lintlocal=36 lintprep=37 indexed=37 lint=38 orderstart=38 orderunknown=78 reserve=78 premerge=79 gmheadok=80 gmheadfetch=80 gmheadgot=202 end=202exit 1 
+    slot clean: 4 files, 1 MB, 0 leftover lock/tmp
+    git merge (1): head: confirmed by the API
+    the file is not in the head
+    Tphases=pr=0 prquery=0 gitreadcontrol=1 headfetchfail=31 pathverified=32 projectedfiles=32 refs=32 decide=32 blobprojected=32 lintrefapi=36 lintlocal=36 lintprep=37 indexed=37 lint=38 orderstart=38 orderunknown=78 reserve=78 premerge=79 gmheadok=80 gmheadfetch=80 gmheadgot=202 end=202
+22:26:57 #318990 run 50437578845.1: worker failed before a decision, retained for retry
+22:27:18 #318846 run 50437619607.1: 228s head=68a78174899b2b4146d36a5009d61d83c5a0ce2b dispatched_at=1797891809 verdict_started_at=1797891810 order_mode=use  Tphases=pr=0 prquery=0 gitreadprobe=0 headfetchfail=30 refs=82 decide=83 bloblocal=83 lintlocal=84 lintprep=86 indexed=86 lint=86 orderstart=86 orderclear=86 reserve=87 premerge=87 gmheadok=88 gmfilelock=88 gmqueued=88 gmresult=228 gmres=defer end=228exit 1 
+    slot clean: 4 files, 1 MB, 0 leftover lock/tmp
+    git merge (3): head: confirmed by the API
+    durable group publication not confirmed
+    Tphases=pr=0 prquery=0 gitreadprobe=0 headfetchfail=30 refs=82 decide=83 bloblocal=83 lintlocal=84 lintprep=86 indexed=86 lint=86 orderstart=86 orderclear=86 reserve=87 premerge=87 gmheadok=88 gmfilelock=88 gmqueued=88 gmresult=228 gmres=defer end=228
+22:27:18 #318846 run 50437619607.1: worker failed before a decision, retained for retry
+22:27:59 #323382 run 50603628847.1: 588s head=1a22e752bfe82d078f6eed5e140c566094c60509 dispatched_at=1797891490 verdict_started_at=1797891490 order_mode=use  Tphases=pr=0 prfallback=8 gitreadskip=11 refs=22 decide=22 blobapi=22 blobready=23 lintrefapi=26 lintrecent=26 lintprep=27 indexed=28 lint=28 orderstart=28 orderunknown=102 reserve=102 premerge=103 gmheadok=104 gmheadfetch=104 gmheadgot=476 gmfilelock=476 gmqueued=476 gmresult=588 gmres=ok merged=588 end=588exit 0 merged by git
+22:27:59 #323310 run 50503215299.1: 653s head=46b0fca3fe313a96b6383bab3c9720dc20a5cfa2 dispatched_at=1797891425 verdict_started_at=1797891426 order_mode=use  Tphases=pr=0 prquery=0 gitreadcontrol=1 headfetchfail=31 refs=91 decide=92 blobapi=92 blobready=92 lintrefapi=96 lintrecent=97 lintprep=97 indexed=98 lint=98 orderstart=98 orderclear=98 reserve=98 premerge=98 gmheadok=99 gmheadfetch=99 gmheadgot=239 gmfilelock=239 gmqueued=239 gmresult=652 gmres=ok merged=652 end=653exit 0 merged by git
+22:27:59 #323066 run 50638359975.1: 264s head=defd78bce2f51d750de60d2adebab300026d2661 dispatched_at=1797891814 verdict_started_at=1797891815 order_mode=use  Tphases=pr=0 prquery=0 gitreadskip=1 refs=2 decide=2 blobapi=2 blobready=3 lintrefapi=6 lintlocal=7 lintprep=8 indexed=8 lint=10 orderstart=10 orderunknown=78 reserve=78 premerge=78 gmheadok=79 gmheadfetch=79 gmheadgot=152 gmfilelock=152 gmqueued=152 gmresult=263 gmres=ok merged=263 end=264exit 0 merged by git
+22:28:03 #323360 run 50503947312.1: 602s head=88eba6ab128b94a3aa07f86480d92fd4a8f44821 dispatched_at=1797891480 verdict_started_at=1797891481 order_mode=use  Tphases=pr=0 prquery=2 gitreadcontrol=5 headfetchfail=35 pathverified=36 projectedfiles=36 refs=36 decide=36 blobprojected=36 lintrefapi=40 lintrecent=40 lintprep=41 indexed=41 lint=43 orderstart=43 orderclear=43 reserve=43 premerge=43 gmheadok=44 gmheadfetch=44 gmheadgot=181 gmfilelock=181 gmqueued=181 gmresult=601 gmres=ok merged=601 end=602exit 0 merged by git
+22:28:03 #323262 run 50502000161.1: 695s head=b016b4789c528f74bc27e293bc1289e026edc19f dispatched_at=1797891387 verdict_started_at=1797891388 order_mode=use  Tphases=pr=0 prquery=0 gitreadskip=1 refs=1 decide=2 blobapi=2 blobready=2 lintmiss_stale=2 lintremote=4 lintprep=4 indexed=5 lint=11 orderstart=11 orderunknown=23 reserve=23 premerge=24 gmheadok=25 gmheadfetch=25 gmheadgot=279 gmfilelock=279 gmqueued=279 gmresult=695 gmres=ok merged=695 end=695exit 0 merged by git
+22:28:04 #323287 run 50501978551.1: 1025s head=5015831b15c17ce7bd58552e2592bf5e4394c16f dispatched_at=1797891059 verdict_started_at=1797891059 order_mode=use  Tphases=pr=0 prquery=1 gitreadskip=2 refs=2 decide=2 blobapi=2 blobready=3 lintrecent=3 lintprep=4 indexed=4 lint=5 orderstart=5 orderunknown=26 reserve=26 premerge=27 gmheadok=28 gmheadfetch=28 gmheadgot=604 gmfilelock=604 gmqueued=604 gmresult=1024 gmres=ok merged=1024 end=1025exit 0 merged by git
+22:28:04 #323358 run 50503878822.1: 603s head=d0aff9809aac9b36b864856c9cb187350f338da0 dispatched_at=1797891480 verdict_started_at=1797891481 order_mode=use  Tphases=pr=0 prquery=1 gitreadskip=5 refs=17 decide=18 blobapi=18 blobready=19 lintrefapi=24 lintrecent=24 lintprep=25 indexed=25 lint=32 orderstart=32 orderunknown=37 reserve=37 premerge=38 gmheadok=38 gmheadfetch=39 gmheadgot=467 gmfilelock=467 gmqueued=467 gmresult=602 gmres=ok merged=602 end=603exit 0 merged by git
+22:28:04 #323379 run 50603665620.1: 595s head=48a19d027b68060c599c7557611acac1c70beb99 dispatched_at=1797891488 verdict_started_at=1797891489 order_mode=use  Tphases=pr=0 prfallback=7 gitreadskip=10 refs=17 decide=17 blobapi=17 blobready=17 lintrefapi=21 lintrecent=22 lintprep=23 indexed=23 lint=23 orderstart=23 orderunknown=29 reserve=29 premerge=30 gmheadok=31 gmheadfetch=31 gmheadgot=179 gmfilelock=179 gmqueued=179 gmresult=594 gmres=ok merged=594 end=595exit 0 merged by git
+22:28:05 #323267 run 50513436697.1: 671s head=462bd0412ff6e04bc4b5822211ad4756b75eb5fe dispatched_at=1797891413 verdict_started_at=1797891413 order_mode=use group commit: 8 merges fetch=5.349027297s build=1.855409080s push=36.283933342s builder=group main=local slot-batch=8 ordinary-early=0s prebuilt=0 slot=14 requests=9 Tphases=pr=0 prquery=1 gitreadprobe=1 headfetchfail=31 pathverified=32 projectedfiles=32 refs=32 decide=33 blobprojected=33 lintrefapi=36 lintlocal=37 lintprep=37 indexed=38 lint=41 orderstart=41 ordersame=73 reserve=88 premerge=89 gmheadok=91 gmheadfetch=91 gmheadgot=250 gmfilelock=250 gmqueued=250 gmrefsfetch=529 gmrefsheads=8 gmrefsfail=619 gmlead=621 gmleadreqs=10 gmleadrefs=622 gmmainlocal=622 gmleadlocal=1 gmslotfetch=622 gmslotlimit=60 gmslotfast=1 gmslotgot=627 gmleadslot=8 gmleadgh=0 gmleadfetch=627 gmleadpushed=665 gmleadok=8 gmleadrule=1 gmleadalone=0 gmleadkept=0 gmresult=665 gmres=rule end=671exit 0 already on main
+22:28:07 #323361 run 50503940716.1: 257s head=a615858126f1a4583d7054e536e7a3fdf841e60d dispatched_at=1797891830 verdict_started_at=1797891830 order_mode=use  Tphases=pr=0 prquery=1 gitreadskip=1 pathverified=2 projectedfiles=2 refs=2 decide=2 blobprojected=2 lintrefapi=6 lintlocal=6 lintprep=7 indexed=7 lint=13 orderstart=13 ordersame=255 postorderonmain=256 premerge=256 end=257exit 0 already on main
+22:28:09 #323367 run 50503952992.1: 202s head=2af1c90a46db410f744255c8747fd574d9c04e31 dispatched_at=1797891887 verdict_started_at=1797891887 order_mode=use  Tphases=pr=0 prquery=1 gitreadskip=3 pathverified=4 projectedfiles=4 refs=4 decide=5 blobprojected=5 lintlocal=7 lintprep=8 indexed=9 lint=17 orderstart=17 ordersame=199 postorderonmain=200 premerge=200 end=202exit 0 already on main
+22:28:11 #323384 run 50503906002.1: 193s head=7b0cd265eb90362d292398e38069651cf0712449 dispatched_at=1797891896 verdict_started_at=1797891897 order_mode=use  Tphases=pr=0 intake=0 intakefiles=1 refs=1 decide=1 blobintake=1 intakemain=1 lintprep=2 indexed=2 lint=8 orderstart=8 ordersame=190 postorderonmain=191 premerge=191 prquery=192 intakelive=192 end=193exit 0 already on main
+22:28:18 #323408 run 50503907445.1: 3s head=09ba702459e5219ee1eabe7b2324f4d477362fe8 dispatched_at=1797892094 verdict_started_at=1797892095 order_mode=use  Tphases=pr=0 prquery=1 gitreadskip=2 refs=3 decide=3 blobapi=3 end=3exit 1 
+    slot clean: 1 files, 0 MB, 0 leftover lock/tmp
+    gh: gitmon refuses to schedule us: fail-fast:network For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service). (HTTP 429)
+    Tphases=pr=0 prquery=1 gitreadskip=2 refs=3 decide=3 blobapi=3 end=3
+22:28:19 #323408 run 50503907445.1: worker failed before a decision, retained for retry
+22:28:25 #323409 run 50503856863.1: 3s head=5dcb6f24d1df30df5eefdf4577ebca8a99e26f54 dispatched_at=1797892102 verdict_started_at=1797892102 order_mode=use  Tphases=pr=0 prquery=1 gitreadskip=1 refs=2 decide=2 blobapi=2 end=3exit 1 
+    gh: gitmon refuses to schedule us: fail-fast:network For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service). (HTTP 429)
+    Tphases=pr=0 prquery=1 gitreadskip=1 refs=2 decide=2 blobapi=2 end=3
+22:28:25 #323409 run 50503856863.1: worker failed before a decision, retained for retry
+22:28:27 #323381 run 50503653513.1: 220s head=b2fc49f19e60fbd02889de1660f5eab10d656abc dispatched_at=1797891887 verdict_started_at=1797891887 order_mode=use  Tphases=pr=0 prquery=1 gitreadskip=2 pathverified=3 projectedfiles=3 refs=3 decide=3 blobprojected=3 lintlocal=5 lintprep=7 indexed=7 lint=9 orderstart=9 ordersame=204 end=219exit 1 
+    waiting for an older checked writer on proofs/mo-102353.lean
+    Tphases=pr=0 prquery=1 gitreadskip=2 pathverified=3 projectedfiles=3 refs=3 decide=3 blobprojected=3 lintlocal=5 lintprep=7 indexed=7 lint=9 orderstart=9 ordersame=204 end=219
+22:28:27 #323381 run 50503653513.1: worker failed before a decision, retained for retry
+22:28:29 #323412 run 50504020843.1: 2s head=9a81b3bba40151c889cf68840694e4f994147c95 dispatched_at=1797892107 verdict_started_at=1797892107 order_mode=use  Tphases=pr=0 prquery=1 gitreadskip=1 refs=2 decide=2 blobapi=2 end=2exit 1 
+    gh: gitmon refuses to schedule us: fail-fast:network For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service). (HTTP 429)
+    Tphases=pr=0 prquery=1 gitreadskip=1 refs=2 decide=2 blobapi=2 end=2
+22:28:30 #323412 run 50504020843.1: worker failed before a decision, retained for retry
+22:28:31 #323413 run 50503851492.1: 2s head=800c97c9a5b3f3d237d293ddb3d9e5137b1b54c3 dispatched_at=1797892108 verdict_started_at=1797892109 order_mode=use  Tphases=pr=0 prquery=0 gitreadskip=1 refs=2 decide=2 blobapi=2 end=2exit 1 
+    slot clean: 19 files, 4 MB, 0 leftover lock/tmp
+    gh: gitmon refuses to schedule us: fail-fast:network For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service). (HTTP 429)
+    Tphases=pr=0 prquery=0 gitreadskip=1 refs=2 decide=2 blobapi=2 end=2
+22:28:31 #323413 run 50503851492.1: worker failed before a decision, retained for retry
+22:28:35 #323416 run 50503944181.1: 2s head=8c734607736941d55adcedd070931d64e8df783a dispatched_at=1797892112 verdict_started_at=1797892112 order_mode=use  Tphases=pr=0 prquery=1 gitreadskip=1 refs=2 decide=2 blobapi=2 end=2exit 1 
+    gh: gitmon refuses to schedule us: fail-fast:network For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service). (HTTP 429)
+    Tphases=pr=0 prquery=1 gitreadskip=1 refs=2 decide=2 blobapi=2 end=2
+22:28:35 #323416 run 50503944181.1: worker failed before a decision, retained for retry
+22:28:35 #333394 run 50913389798.1: 2s head=f94a00525266a0aebce8be74b5b04a4ea245eeba dispatched_at=1797892112 verdict_started_at=1797892113 order_mode=use  Tphases=pr=0 gitreadskip=1 refs=1 decide=1 lint=1 end=2exit 0 
+22:28:39 #323424 run 50504324974.1: 3s head=e994c85ab711d9b346c6d851fc3f18456fcd8f86 dispatched_at=1797892115 verdict_started_at=1797892116 order_mode=use  Tphases=pr=0 prquery=1 gitreadskip=1 refs=2 decide=2 blobapi=2 end=3exit 1 
+    gh: gitmon refuses to schedule us: fail-fast:network For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service). (HTTP 429)
+    Tphases=pr=0 prquery=1 gitreadskip=1 refs=2 decide=2 blobapi=2 end=3
+22:28:39 #323424 run 50504324974.1: worker failed before a decision, retained for retry
+22:28:39 #323426 run 50504136669.1: 3s head=7f234b27240cfa2dce1bf7412bed556151fe1a55 dispatched_at=1797892115 verdict_started_at=1797892116 order_mode=use  Tphases=pr=0 prquery=1 gitreadskip=1 refs=2 decide=2 blobapi=2 end=3exit 1 
+    gh: gitmon refuses to schedule us: fail-fast:network For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service). (HTTP 429)
+    Tphases=pr=0 prquery=1 gitreadskip=1 refs=2 decide=2 blobapi=2 end=3
+22:28:39 #323426 run 50504136669.1: worker failed before a decision, retained for retry
+22:28:43 #323364 run 50503913187.1: 276s head=dc3fa266ce6adac5b8e4ff105700aab0c6caa394 dispatched_at=1797891846 verdict_started_at=1797891847 order_mode=use  Tphases=pr=0 prquery=0 gitreadskip=1 pathverified=2 projectedfiles=2 refs=2 decide=2 blobprojected=2 lintrefapi=5 lintlocal=6 lintprep=6 indexed=7 lint=8 orderstart=8 ordersame=237 postorderonmain=245 premerge=245 end=276exit 0 already on main
+22:28:50 #323429 run 50504132340.1: 8s head=4b002dab1c842ea88b61e95a416dbda8017bcd88 dispatched_at=1797892121 verdict_started_at=1797892122 order_mode=use  Tphases=pr=0 prquery=1 gitreadskip=1 refs=2 decide=2 blobapi=2 blobready=3 lintrefapi=6 lintrecent=7 end=8exit 1 
+    gh: gitmon refuses to schedule us: fail-fast:network For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service). (HTTP 429)
+    Tphases=pr=0 prquery=1 gitreadskip=1 refs=2 decide=2 blobapi=2 blobready=3 lintrefapi=6 lintrecent=7 end=8
+22:28:50 #323429 run 50504132340.1: worker failed before a decision, retained for retry
+22:28:57 #318846 run 50437619607.1: 55s head=68a78174899b2b4146d36a5009d61d83c5a0ce2b dispatched_at=1797892082 verdict_started_at=1797892082 order_mode=use  Tphases=pr=0 prquery=3 gitreadskip=3 refs=4 decide=4 blobapi=4 blobready=6 lintrecent=7 lintprep=11 indexed=12 lint=13 orderstart=13 orderclear=13 reserve=13 premerge=13 gmheadok=14 gmheadfetch=14 gmheadgot=55 end=55exit 1 
+    slot clean: 7 files, 127 MB, 0 leftover lock/tmp
+    git merge (1): head: confirmed by the API
+    the file is not in the head
+    Tphases=pr=0 prquery=3 gitreadskip=3 refs=4 decide=4 blobapi=4 blobready=6 lintrecent=7 lintprep=11 indexed=12 lint=13 orderstart=13 orderclear=13 reserve=13 premerge=13 gmheadok=14 gmheadfetch=14 gmheadgot=55 end=55
+22:28:57 #318846 run 50437619607.1: worker failed before a decision, retained for retry
+22:29:35 #323273 run 50502182574.1: 93s head=0c871c3e0f14807b15f73eec0b27e9280e59510f dispatched_at=1797892082 verdict_started_at=1797892082 order_mode=use  Tphases=pr=0 prquery=1 gitreadprobe=2 headfetchfail=32 refs=92 decide=93 blobapi=93 end=93exit 1 
+    slot clean: 7 files, 93 MB, 0 leftover lock/tmp
+    gh: gitmon refuses to schedule us: fail-fast:network For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service). (HTTP 429)
+    Tphases=pr=0 prquery=1 gitreadprobe=2 headfetchfail=32 refs=92 decide=93 blobapi=93 end=93
+22:29:35 #323273 run 50502182574.1: worker failed before a decision, retained for retry
+22:29:50 #323407 run 50503892224.1: 97s head=2ff3512531229e3264254aa9032f776ed18a8a30 dispatched_at=1797892092 verdict_started_at=1797892093 order_mode=use  Tphases=pr=0 prquery=2 gitreadskip=4 pathverified=4 projectedfiles=4 refs=4 decide=5 blobprojected=5 lintrecent=6 lintprep=6 indexed=6 lint=8 orderstart=8 ordersame=82 end=97exit 1 
+    slot clean: 19 files, 4 MB, 0 leftover lock/tmp
+    waiting for an older checked writer on proofs/mo-102353.lean
+    Tphases=pr=0 prquery=2 gitreadskip=4 pathverified=4 projectedfiles=4 refs=4 decide=5 blobprojected=5 lintrecent=6 lintprep=6 indexed=6 lint=8 orderstart=8 ordersame=82 end=97
+22:29:50 #323407 run 50503892224.1: worker failed before a decision, retained for retry
+22:29:54 #333402 run 50912920676.1: 3s head=2398221134bbbd5c32dfffec97197ae208839b0b dispatched_at=1797892190 verdict_started_at=1797892191 order_mode=use  Tphases=pr=0 gitreadskip=1 refs=2 decide=2 lint=2 end=3exit 0 
+22:29:56 queue: 14 runs still held for a flagged statement (nothing changed on main since their hold), not dispatched
+22:30:04 #323383 run 50503928155.1: 306s head=46d93d82996883d7f4bb29dd4e95a1d6827cb776 dispatched_at=1797891896 verdict_started_at=1797891897 order_mode=use  Tphases=pr=0 intake=0 intakefiles=1 refs=1 decide=1 blobintake=1 intakemain=1 lintprep=2 indexed=2 lint=6 orderstart=6 orderstop=306 end=306exit 1 
+    slot clean: 8 files, 94 MB, 0 leftover lock/tmp
+    filing order: still waiting after 300s for 1 earlier review(s); retried later
+    Tphases=pr=0 intake=0 intakefiles=1 refs=1 decide=1 blobintake=1 intakemain=1 lintprep=2 indexed=2 lint=6 orderstart=6 orderstop=306 end=306
+22:30:04 #323383 run 50503928155.1: worker failed before a decision, retained for retry
+22:30:17 #318990 run 50437578845.1: 135s head=3fdfc5b095c35c8dc6e3186c11f1c899349ce528 dispatched_at=1797892082 verdict_started_at=1797892082 order_mode=use  Tphases=pr=0 prquery=2 gitreadcontrol=3 headfetchfail=33 pathverified=35 projectedfiles=35 refs=35 decide=35 blobprojected=35 lintrefapi=38 lintrecent=39 lintprep=40 indexed=40 lint=41 orderstart=41 orderclear=41 reserve=41 premerge=42 gmheadok=42 gmheadfetch=42 gmheadgot=135 end=135exit 1 
+    slot clean: 22 files, 143 MB, 0 leftover lock/tmp
+    git merge (1): head: confirmed by the API
+    the file is not in the head
+    Tphases=pr=0 prquery=2 gitreadcontrol=3 headfetchfail=33 pathverified=35 projectedfiles=35 refs=35 decide=35 blobprojected=35 lintrefapi=38 lintrecent=39 lintprep=40 indexed=40 lint=41 orderstart=41 orderclear=41 reserve=41 premerge=42 gmheadok=42 gmheadfetch=42 gmheadgot=135 end=135
+22:30:17 #318990 run 50437578845.1: worker failed before a decision, retained for retry
+22:31:12 #302969 run 50911784822.1: 93s head=3da93c300ecca5870302f780fe91967f51fc35ea dispatched_at=1797892178 verdict_started_at=1797892179 order_mode=use  Tphases=pr=0 gitreadprobe=1 headfetchfail=31 refs=92 decide=92 lint=92 end=93exit 0 
+22:32:49 #318846 run 50437619607.1: 94s head=68a78174899b2b4146d36a5009d61d83c5a0ce2b dispatched_at=1797892275 verdict_started_at=1797892275 order_mode=use  Tphases=pr=0 prquery=1 gitreadprobe=1 headfetchfail=31 refs=92 decide=92 blobapi=92 blobready=93 lintlocal=93 end=94exit 1 
+    gh: gitmon refuses to schedule us: fail-fast:network For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service). (HTTP 429)
+    Tphases=pr=0 prquery=1 gitreadprobe=1 headfetchfail=31 refs=92 decide=92 blobapi=92 blobready=93 lintlocal=93 end=94
+22:32:49 #318846 run 50437619607.1: worker failed before a decision, retained for retry
+22:33:15 run 50908871740.1 (check-proof #333356): no artifact yet (try 1)
+22:33:21 #323359 run 50503687680.1: 315s head=a020ad551e4f2bad52034a6cb29023a1fda2f1c2 dispatched_at=1797892085 verdict_started_at=1797892086 order_mode=use  Tphases=pr=0 prquery=1 gitreadskip=2 pathverified=3 projectedfiles=3 refs=3 decide=4 blobprojected=4 lintrecent=7 lintprep=8 indexed=9 lint=15 orderstart=15 orderstop=315 end=315exit 1 
+    slot clean: 7 files, 127 MB, 0 leftover lock/tmp
+    filing order: still waiting after 300s for 1 earlier review(s); retried later
+    Tphases=pr=0 prquery=1 gitreadskip=2 pathverified=3 projectedfiles=3 refs=3 decide=4 blobprojected=4 lintrecent=7 lintprep=8 indexed=9 lint=15 orderstart=15 orderstop=315 end=315
+22:33:21 #323359 run 50503687680.1: worker failed before a decision, retained for retry
+22:33:22 #333400 run 50913533697.1: 2s head=78cc28993061c24127a8bcc05e01e195788f924a dispatched_at=1797892399 verdict_started_at=1797892400 order_mode=use  Tphases=pr=0 intake=0 intakefiles=0 refs=0 decide=0 lint=0 intakelive=1 end=2exit 0 
+22:33:43 run 50908871740.1 (check-proof #333356): no artifact yet (try 2)
+22:33:46 run 50908871740.1 (check-proof #333356): no artifact after 3 tries, left to the batch checker
+22:33:50 #333407 run 50913652284.1: 2s head=da6eb2ce025918ad651323b00ade2283c942e6d2 dispatched_at=1797892427 verdict_started_at=1797892428 order_mode=use  Tphases=pr=0 gitreadskip=0 refs=1 decide=1 lint=1 end=2exit 0 
+22:34:11 #323437 run 50504304146.1: 312s head=54aaf3919787aa6931df98d21004d758afcf794b dispatched_at=1797892138 verdict_started_at=1797892139 order_mode=use  Tphases=pr=0 prquery=0 gitreadskip=1 pathverified=1 projectedfiles=1 refs=1 decide=2 blobprojected=2 lintrecent=2 lintprep=3 indexed=3 lint=12 orderstart=12 orderstop=312 end=312exit 1 
+    slot clean: 22 files, 116 MB, 0 leftover lock/tmp
+    filing order: still waiting after 300s for 1 earlier review(s); retried later
+    Tphases=pr=0 prquery=0 gitreadskip=1 pathverified=1 projectedfiles=1 refs=1 decide=2 blobprojected=2 lintrecent=2 lintprep=3 indexed=3 lint=12 orderstart=12 orderstop=312 end=312
+22:34:11 #323437 run 50504304146.1: worker failed before a decision, retained for retry
+22:34:32 #227459 run 50912415956.1: 452s head=3d1c5392da7002140239f4261f47fe39a267b934 dispatched_at=1797892019 verdict_started_at=1797892020 order_mode=use  Tphases=pr=0 prquery=0 headfetchfail=31 pathverified=31 projectedfiles=31 refs=31 decide=31 blobprojected=31 lintrefapi=35 lintlocal=35 lintprep=36 indexed=36 lint=44 orderstart=44 orderclear=45 reserve=45 premerge=45 gmheadok=45 gmheadfetch=45 gmheadgot=47 gmfilelock=47 gmqueued=47 gmrefsfetch=120 gmrefsheads=3 gmrefsfail=209 gmlead=238 gmleadreqs=2 gmleadrefs=238 gmleadlocal=1 gmleadfile=1 gmleadgh=0 gmghfetch=257 gmghgot=279 gmleadfetch=279 gmresult=452 gmres=defer end=452exit 1 
+    slot clean: 22 files, 132 MB, 0 leftover lock/tmp
+    git merge (3): head: confirmed by the API
+    durable group publication not confirmed
+    Tphases=pr=0 prquery=0 headfetchfail=31 pathverified=31 projectedfiles=31 refs=31 decide=31 blobprojected=31 lintrefapi=35 lintlocal=35 lintprep=36 indexed=36 lint=44 orderstart=44 orderclear=45 reserve=45 premerge=45 gmheadok=45 gmheadfetch=45 gmheadgot=47 gmfilelock=47 gmqueued=47 gmrefsfetch=120 
+22:34:32 #227459 run 50912415956.1: worker failed before a decision, retained for retry
+22:34:37 #323268 run 50507596465.1: 437s head=f2beee3d84a0a328883a9c5b88419eaa93cd2a7e dispatched_at=1797892039 verdict_started_at=1797892040 order_mode=use  Tphases=pr=0 prquery=0 headfetchfail=31 gitreadreskip=31 refs=31 decide=32 blobapi=32 blobready=32 lintlocal=33 lintprep=34 indexed=34 lint=37 orderstart=37 orderclear=37 reserve=37 premerge=38 gmheadok=38 gmheadfetch=38 gmheadgot=72 gmfilelock=72 gmqueued=72 gmresult=437 gmres=defer end=437exit 1 
+    slot clean: 22 files, 115 MB, 0 leftover lock/tmp
+    git merge (3): head: confirmed by the API
+    durable group publication not confirmed
+    Tphases=pr=0 prquery=0 headfetchfail=31 gitreadreskip=31 refs=31 decide=32 blobapi=32 blobready=32 lintlocal=33 lintprep=34 indexed=34 lint=37 orderstart=37 orderclear=37 reserve=37 premerge=38 gmheadok=38 gmheadfetch=38 gmheadgot=72 gmfilelock=72 gmqueued=72 gmresult=437 gmres=defer end=437
+22:34:37 #323268 run 50507596465.1: worker failed before a decision, retained for retry
+22:34:51 #323381 run 50503653513.1: 369s head=b2fc49f19e60fbd02889de1660f5eab10d656abc dispatched_at=1797892121 verdict_started_at=1797892122 order_mode=use  Tphases=pr=0 prquery=1 gitreadskip=1 pathverified=2 projectedfiles=2 refs=2 decide=2 blobprojected=2 lintrefapi=6 lintrecent=6 lintprep=7 indexed=7 lint=8 orderstart=8 ordersame=68 reserve=69 premerge=69 gmheadok=70 gmheadfetch=70 end=369exit 1 
+    git merge (1): raping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service).
+    fatal: unable to access 'https://github.com/lefttosolve2/open-math-agents/': The requested URL returned error: 429
+    cannot fetch the head
+    Tphases=pr=0 prquery=1 gitreadskip=1 pathverified=2 projectedfiles=2 refs=2 decide=2 blobprojected=2 lintrefapi=6 lintrecent=6 lintprep=7 indexed=7 lint=8 orderstart=8 ordersame=68 reserve=69 premerge=69 gmheadok=70 gmheadfetch=70 end=369
+22:34:51 #323381 run 50503653513.1: worker failed before a decision, retained for retry
+22:34:54 queue: 13 runs still held for a flagged statement (nothing changed on main since their hold), not dispatched
+22:35:02 #333405 run 50912936165.1: 97s head=920e60a97391e9b058b72e5473a23f97c6f207a6 dispatched_at=1797892403 verdict_started_at=1797892404 order_mode=use  Tphases=pr=0 gitreadprobe=6 headfetchfail=36 refs=96 decide=96 lint=96 end=97exit 0 
+22:35:04 #79749 run b79749-8cd21e3b3b63-r1797892091.3: held: statement mo-267261 is flagged (content/open_review.json on main), no verdict yet
+22:35:04 #323438 run 50504116500.1: 308s head=11b724142b69a9d505a1cc55d30c69a24224e207 dispatched_at=1797892196 verdict_started_at=1797892196 order_mode=use  Tphases=pr=0 prquery=1 gitreadskip=2 pathverified=2 projectedfiles=2 refs=2 decide=2 blobprojected=2 lintrefapi=6 lintrecent=7 lintprep=7 indexed=7 lint=8 orderstart=8 orderstop=308 end=308exit 1 
+    filing order: still waiting after 300s for 1 earlier review(s); retried later
+    Tphases=pr=0 prquery=1 gitreadskip=2 pathverified=2 projectedfiles=2 refs=2 decide=2 blobprojected=2 lintrefapi=6 lintrecent=7 lintprep=7 indexed=7 lint=8 orderstart=8 orderstop=308 end=308
+22:35:04 #323438 run 50504116500.1: worker failed before a decision, retained for retry
+22:35:08 #82513 run b82513-ba4581f6ffc3-r1797892092.3: held: statement mo-112419 is flagged (content/open_review.json on main), no verdict yet
+22:35:08 #318846 run 50437619607.1: 34s head=68a78174899b2b4146d36a5009d61d83c5a0ce2b dispatched_at=1797892474 verdict_started_at=1797892474 order_mode=use  Tphases=pr=0 prquery=1 gitreadskip=1 refs=2 decide=2 blobapi=2 end=34exit 1 
+    gh: gitmon refuses to schedule us: fail-fast:network For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service). (HTTP 429)
+    Tphases=pr=0 prquery=1 gitreadskip=1 refs=2 decide=2 blobapi=2 end=34
+22:35:08 #318846 run 50437619607.1: worker failed before a decision, retained for retry
+22:35:09 #83299 run b83299-73f07a85abda-r1797892080.3: held: statement oeis-a327035 is flagged (content/open_review.json on main), no verdict yet
+22:35:25 #323442 run 50504362569.1: 305s head=2ba11a94a821b8f63fd668fffd538b5b394e189c dispatched_at=1797892218 verdict_started_at=1797892219 order_mode=use  Tphases=pr=0 prquery=1 gitreadskip=1 pathverified=3 projectedfiles=3 refs=3 decide=3 blobprojected=3 lintrecent=4 lintprep=5 indexed=5 lint=5 orderstart=5 orderstop=305 end=305exit 1 
+    slot clean: 30 files, 133 MB, 0 leftover lock/tmp
+    filing order: still waiting after 300s for 1 earlier review(s); retried later
+    Tphases=pr=0 prquery=1 gitreadskip=1 pathverified=3 projectedfiles=3 refs=3 decide=3 blobprojected=3 lintrecent=4 lintprep=5 indexed=5 lint=5 orderstart=5 orderstop=305 end=305
+22:35:25 #323442 run 50504362569.1: worker failed before a decision, retained for retry
+22:35:42 #333417 run 50914918920.1: 3s head=c6b10b658f7291b6a7b75cd01fd85ab3de1d0558 dispatched_at=1797892537 verdict_started_at=1797892538 order_mode=use  Tphases=pr=0 gitreadskip=1 refs=2 decide=2 lint=2 end=3exit 0 
+22:35:51 #323393 run 50503822306.1: 641s head=7059836d0f11293ad2bf63664702afa832a5b1be dispatched_at=1797891909 verdict_started_at=1797891910 order_mode=use  Tphases=pr=0 prquery=1 headfetchfail=32 pathverified=32 projectedfiles=32 refs=32 decide=33 blobprojected=33 lintrefapi=36 lintlocal=37 lintprep=38 indexed=38 lint=41 orderstart=41 orderclear=41 reserve=41 premerge=42 gmheadok=42 gmheadfetch=42 end=641exit 1 
+    error: RPC failed; HTTP 429 curl 22 The requested URL returned error: 429
+    fatal: expected flush after ref listing
+    cannot fetch the head
+    Tphases=pr=0 prquery=1 headfetchfail=32 pathverified=32 projectedfiles=32 refs=32 decide=33 blobprojected=33 lintrefapi=36 lintlocal=37 lintprep=38 indexed=38 lint=41 orderstart=41 orderclear=41 reserve=41 premerge=42 gmheadok=42 gmheadfetch=42 end=641
+22:35:51 #323393 run 50503822306.1: worker failed before a decision, retained for retry
+22:36:31 #324338 run 50914034607.1: 3s head=e9d602013ca48a89984ddd4dfca7d9dba9864ea9 dispatched_at=1797892587 verdict_started_at=1797892588 order_mode=use  Tphases=pr=0 gitreadskip=1 refs=1 decide=2 lint=2 end=3exit 0 
+22:37:11 latency watch: /solved cold render 4.381462 s (HTTP 200)
+22:37:33 #323381 run 50503653513.1: 62s head=b2fc49f19e60fbd02889de1660f5eab10d656abc dispatched_at=1797892591 verdict_started_at=1797892591 order_mode=use  Tphases=pr=0 prquery=1 gitreadskip=1 pathverified=2 projectedfiles=2 refs=2 decide=2 blobprojected=2 lintrefapi=5 lintreuse=5 lintprep=29 indexed=29 lint=31 earlyonmain=31 premerge=31 end=62exit 0 already on main
+22:37:39 #333387 run 50913110286.1: 3s head=0e5c047a5a97803c1b94c91b88ea396c39bab50b dispatched_at=1797892655 verdict_started_at=1797892656 order_mode=use  Tphases=pr=0 gitreadskip=1 refs=2 decide=2 lint=2 end=3exit 0 
+22:38:17 #323365 run 50510195777.1: 810s head=f52c3b4a584bdacc9b45e8365f86461de0de7a3e dispatched_at=1797891887 verdict_started_at=1797891887 order_mode=use  Tphases=pr=0 prquery=1 gitreadskip=2 pathverified=4 projectedfiles=4 refs=4 decide=4 blobprojected=4 lintlocal=5 lintprep=7 indexed=7 lint=12 orderstart=12 orderclear=12 reserve=12 premerge=13 gmheadok=13 gmheadfetch=13 end=810exit 1 
+    error: RPC failed; HTTP 429 curl 22 The requested URL returned error: 429
+    fatal: expected 'packfile'
+    cannot fetch the head
+    Tphases=pr=0 prquery=1 gitreadskip=2 pathverified=4 projectedfiles=4 refs=4 decide=4 blobprojected=4 lintlocal=5 lintprep=7 indexed=7 lint=12 orderstart=12 orderclear=12 reserve=12 premerge=13 gmheadok=13 gmheadfetch=13 end=810
+22:38:17 #323365 run 50510195777.1: worker failed before a decision, retained for retry
+22:38:54 #318846 run 50437619607.1: 74s head=68a78174899b2b4146d36a5009d61d83c5a0ce2b dispatched_at=1797892660 verdict_started_at=1797892660 order_mode=use  Tphases=pr=0 prquery=1 gitreadskip=1 refs=2 decide=2 blobapi=2 blobready=24 lintrefapi=27 lintrecent=27 lintprep=28 indexed=29 lint=29 orderstart=29 orderclear=29 reserve=29 premerge=29 gmheadok=30 gmheadfetch=30 gmheadgot=72 end=74exit 1 
+    git merge (1): head: confirmed by the API
+    the file is not in the head
+    Tphases=pr=0 prquery=1 gitreadskip=1 refs=2 decide=2 blobapi=2 blobready=24 lintrefapi=27 lintrecent=27 lintprep=28 indexed=29 lint=29 orderstart=29 orderclear=29 reserve=29 premerge=29 gmheadok=30 gmheadfetch=30 gmheadgot=72 end=74
+22:38:54 #318846 run 50437619607.1: worker failed before a decision, retained for retry
+22:39:21 queue: 15 runs still held for a flagged statement (nothing changed on main since their hold), not dispatched
+22:40:26 #318990 run 50437578845.1: 349s head=3fdfc5b095c35c8dc6e3186c11f1c899349ce528 dispatched_at=1797892476 verdict_started_at=1797892477 order_mode=use  Tphases=pr=0 prquery=1 gitreadcontrol=1 headfetchfail=31 pathverified=31 projectedfiles=31 refs=31 decide=32 blobprojected=32 lintrefapi=35 lintreuse=35 lintprep=72 indexed=73 lint=75 orderstart=75 orderclear=75 reserve=75 premerge=76 gmheadok=76 gmheadfetch=76 gmheadgot=347 end=349exit 1 
+    git merge (1): head: confirmed by the API
+    the file is not in the head
+    Tphases=pr=0 prquery=1 gitreadcontrol=1 headfetchfail=31 pathverified=31 projectedfiles=31 refs=31 decide=32 blobprojected=32 lintrefapi=35 lintreuse=35 lintprep=72 indexed=73 lint=75 orderstart=75 orderclear=75 reserve=75 premerge=76 gmheadok=76 gmheadfetch=76 gmheadgot=347 end=349
+22:40:26 #318990 run 50437578845.1: worker failed before a decision, retained for retry
+22:40:27 run 50912719100.1 (check-proof #333321): no artifact yet (try 1)
+22:40:29 #333401 run 50912908066.1: 93s head=6a4640a1d2532921836cf50c5cdc42ecf0294ee4 dispatched_at=1797892735 verdict_started_at=1797892736 order_mode=use  Tphases=pr=0 gitreadprobe=1 headfetchfail=31 refs=92 decide=92 lint=92 end=93exit 0 
+22:40:33 run 50912719100.1 (check-proof #333321): no artifact yet (try 2)
+22:40:39 #333413 run 50914041622.1: 4s head=c4c72c39893293839607b680abeed9b2188652a0 dispatched_at=1797892834 verdict_started_at=1797892835 order_mode=use  Tphases=pr=0 gitreadskip=2 refs=2 decide=3 lint=3 end=4exit 0 
+22:40:40 #80832 run b80832-8c3da0693b87-r1797892209.3: held: statement mo-160530 is flagged (content/open_review.json on main), no verdict yet
+22:40:42 #84740 run b84740-a804384031bb-r1797892531.3: held: statement mse-253518 is flagged (content/open_review.json on main), no verdict yet
+22:40:43 #86914 run b86914-613370ae7199-r1797892536.3: held: statement mo-449289 is flagged (content/open_review.json on main), no verdict yet
+22:40:45 #87977 run b87977-0c7ceab05f1a-r1797892550.3: held: statement mo-295285 is flagged (content/open_review.json on main), no verdict yet
+22:40:50 run 50912719100.1 (check-proof #333321): no artifact after 3 tries, left to the batch checker
+22:40:51 #120889 run b120889-d2c5d0dea765-r1797892495.3: held (tools/merger_hold.txt), review slot left available
+22:40:56 #323273 run 50502182574.1: 344s head=0c871c3e0f14807b15f73eec0b27e9280e59510f dispatched_at=1797892511 verdict_started_at=1797892512 order_mode=use  Tphases=pr=0 prquery=0 gitreadskip=0 pathverified=1 projectedfiles=1 refs=1 decide=2 blobprojected=2 lintrefapi=5 lintreuse=5 lintprep=43 indexed=43 lint=44 orderstart=44 orderstop=344 end=344exit 1 
+    filing order: still waiting after 300s for 1 earlier review(s); retried later
+    Tphases=pr=0 prquery=0 gitreadskip=0 pathverified=1 projectedfiles=1 refs=1 decide=2 blobprojected=2 lintrefapi=5 lintreuse=5 lintprep=43 indexed=43 lint=44 orderstart=44 orderstop=344 end=344
+22:40:56 #323273 run 50502182574.1: worker failed before a decision, retained for retry
+22:41:33 #323383 run 50503928155.1: 350s head=46d93d82996883d7f4bb29dd4e95a1d6827cb776 dispatched_at=1797892543 verdict_started_at=1797892543 order_mode=use  Tphases=pr=0 prquery=1 gitreadskip=39 pathverified=39 projectedfiles=39 refs=39 decide=40 blobprojected=40 lintrefapi=44 lintreuse=44 lintprep=44 indexed=45 lint=49 orderstart=49 orderstop=350 end=350exit 1 
+    filing order: still waiting after 300s for 1 earlier review(s); retried later
+    Tphases=pr=0 prquery=1 gitreadskip=39 pathverified=39 projectedfiles=39 refs=39 decide=40 blobprojected=40 lintrefapi=44 lintreuse=44 lintprep=44 indexed=45 lint=49 orderstart=49 orderstop=350 end=350
+22:41:33 #323383 run 50503928155.1: worker failed before a decision, retained for retry
