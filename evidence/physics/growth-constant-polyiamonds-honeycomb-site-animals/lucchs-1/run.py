@@ -1,251 +1,245 @@
-"""Certified upper bound for the growth constant of fixed polyiamonds.
+#!/usr/bin/env python3
+"""Certified upper bound for the polyiamond growth constant.
 
-Problem: growth-constant-polyiamonds-honeycomb-site-animals
-(https://lefttosolve.com/physics/p/growth-constant-polyiamonds-honeycomb-site-animals).
+Dual picture: polyiamond cells are vertices of the honeycomb lattice,
+encoded as (i, j, o) with o in {0, 1}; neighbours are given below.
 
-The honeycomb lattice is represented by integer coordinates (a,b) with actual
-point (8*sqrt(3)*a, 8*b).  Valid vertices satisfy a+b even and b mod 3 in
-{0,1}; color is b mod 3.  All arithmetic in this file is exact integer
-arithmetic.  It builds 85 rooted local types (forbidden sets inside graph
-radius 5), closes the type system under the exact two-child / one-child root
-decomposition, and verifies an exact rational supersolution U = M / 10**6 for
-the growth factor r = 359/100 = 3.59.  The final line is one JSON interval.
+A "type" is a rooted animal problem: a root cell (normalised to
+(0, 0, o)) together with a set S of forbidden cells within graph
+distance R = 5 of the root.  f_t(n) counts connected sets of n cells
+containing the root and avoiding S; G_t(x) = 1 + sum_{n>=1} f_t(n) x^n
+(the 1 is the empty branch).
 
-The lower endpoint 2.85 is the known refereed lower bound (Bui 2023 gives
-lambda >= 2.8578 > 2.85).  The computed upper endpoint is below
-1+2z+3z^2 = 3.6107186... (Bui 2025).
+Removing the root of such an animal and partitioning the rest into
+connected parts, one for each non-forbidden neighbour of the root
+(parts may be empty), shows coefficientwise
+
+    G_t(x) <= 1 + x * prod_i G_{t_i}(x),
+
+where branch i is rooted at that neighbour, must avoid S, the old
+root and the sibling neighbours, and is then relaxed by forgetting
+forbidden cells at distance > R from the new root.  The types t_i are
+computed by `closure` below; see README.md for the full argument.
+
+CERT is a rational supersolution: with alpha = 3.588 and
+g_t = CERT[t] / DENOM, this program checks in exact rational
+arithmetic that g_t >= 1 + (1/alpha) * prod_i g_{t_i} for every
+type t.  A partial-sum induction (README.md) then gives
+f_t(n) <= g_t * alpha^n for all n, in particular for the empty type,
+and T(n) <= f_empty(n) for n >= 2, so the growth constant is
+<= alpha.  The lower endpoint 2.8578 is the published bound of
+Bui (2023), from T(75)^(1/75).
 """
 
 import json
 from collections import deque
 from fractions import Fraction
 
-# Neighbour directions for the two bipartite vertex colours.
-D0 = [(-1, 1), (1, 1), (0, -2)]
-D1 = [(1, -1), (-1, -1), (0, 2)]
+R = 5
+ALPHA = Fraction("3.588")
+DENOM = 1000000000
+CERT = [
+    6000071897, 2617838599, 2617838599, 2617838599, 2409315529, 2409315529, 2409315529, 2409315529,
+    2409315529, 2409315529, 2400528097, 2106461718, 2400528097, 2106461718, 2400528097, 2106461718,
+    2106461718, 2400528097, 2106461718, 2400528097, 2106461718, 2400528097, 2393227619, 2099713036,
+    1660032073, 2391508649, 2099713036, 2393227619, 1660032073, 2391508649, 2393227619, 2099713036,
+    2391508649, 1660032073, 1660032073, 2391508649, 2099713036, 2393227619, 2391508649, 1660032073,
+    2393227619, 2099713036, 2391508649, 1660032073, 2099713036, 2393227619, 2393227619, 2088767937,
+    2391508649, 1649906969, 2368191487, 2099713036, 2377815142, 2391508649, 1649906969, 2393227619,
+    2088767937, 2368191487, 2099713036, 2377815142, 2393227619, 2088767937, 1649906969, 2391508649,
+    2099713036, 2377815142, 2368191487, 2368191487, 2377815142, 2099713036, 2391508649, 1649906969,
+    2088767937, 2393227619, 2377815142, 2099713036, 2368191487, 2088767937, 2393227619, 1649906969,
+    2391508649, 2377815142, 2099713036, 2368191487, 1649906969, 2391508649, 2088767937, 2393227619,
+    2088767937, 1633485948, 2391508649, 2099713036, 2377815142, 2331862617, 2337970661, 2099713036,
+    2391508649, 1649906969, 2065661080, 2393227619, 2377815142, 2099713036, 2331862617, 2088767937,
+    1633485948, 2391508649, 2337970661, 2099713036, 1649906969, 2391508649, 2065661080, 2393227619,
+    2088767937, 2391508649, 1633485948, 2331862617, 2099713036, 2377815142, 2391508649, 1649906969,
+    2393227619, 2065661080, 2099713036, 2337970661, 2337970661, 2099713036, 2065661080, 2393227619,
+    1649906969, 2391508649, 2377815142, 2099713036, 2331862617, 1633485948, 2391508649, 2088767937,
+    2393227619, 2065661080, 2391508649, 1649906969, 2099713036, 2337970661, 2391508649, 1633485948,
+    2088767937, 2331862617, 2099713036, 2377815142, 2393227619, 2065661080, 1649906969, 2391508649,
+    2099713036, 2337970661, 2331862617, 2377815142, 2099713036, 2391508649, 1633485948, 2088767937,
+    2391508649, 1633485948, 2272943993, 2391508649, 1649906969, 2393227619, 2065661080, 2099713036,
+    2275891708, 2005925015, 2393227619, 1649906969, 2391508649, 2331862617, 1614560474, 2368191487,
+    2393227619, 2065661080, 2391508649, 1649906969, 2099713036, 2275891708, 2391508649, 1633485948,
+    2272943993, 2393227619, 2005925015, 1649906969, 2391508649, 2331862617, 2368191487, 1614560474,
+    1633485948, 2391508649, 2272943993, 2275891708, 2099713036, 2391508649, 1649906969, 2065661080,
+    2393227619, 2331862617, 1614560474, 2368191487, 1649906969, 2391508649, 2005925015, 2393227619,
+    2005925015, 2368191487, 1614560474, 2331862617, 2065661080, 2099713036, 2275891708, 2272943993,
+    2391508649, 1633485948, 1614560474, 2368191487, 2331862617, 2005925015, 2272943993, 1633485948,
+    2391508649, 2275891708, 2099713036, 2065661080, 2368191487, 1614560474, 2331862617, 2005925015,
+    2275891708, 2099713036, 2065661080, 2272943993, 1633485948, 2391508649, 2272943993, 2175211271,
+    2099713036, 1614560474, 2368191487, 1912854351, 2393227619, 1547799317, 2275891708, 2205039390,
+    1614560474, 2368191487, 1912854351, 2393227619, 2272943993, 2175211271, 2099713036, 1547799317,
+    2275891708, 2205039390, 2272943993, 2099713036, 2175211271, 1912854351, 2393227619, 1614560474,
+    2368191487, 2275891708, 2205039390, 1547799317, 1547799317, 2205039390, 2275891708, 2368191487,
+    1614560474, 2393227619, 1912854351, 2175211271, 2099713036, 2272943993, 2205039390, 2275891708,
+    1547799317, 2099713036, 2175211271, 2272943993, 2393227619, 1912854351, 2368191487, 1614560474,
+    2205039390, 2275891708, 1547799317, 2393227619, 1912854351, 2368191487, 1614560474, 2099713036,
+    2175211271, 2272943993, 2099713036, 2175211271, 1785842993, 2361156313, 2205039390, 2337970661,
+    1441002434, 1965500362, 2393227619, 1912854351, 2062451796, 2096377602, 2205039390, 2337970661,
+    1441002434, 2099713036, 2175211271, 2361156313, 1785842993, 1965500362, 2393227619, 1912854351,
+    2096377602, 2062451796, 2175211271, 2099713036, 1785842993, 2361156313, 1441002434, 2205039390,
+    2337970661, 1912854351, 2393227619, 2062451796, 2096377602, 1965500362, 1965500362, 2096377602,
+    2062451796, 2393227619, 1912854351, 2337970661, 2205039390, 1441002434, 2361156313, 1785842993,
+    2099713036, 2175211271, 2062451796, 2096377602, 1912854351, 2393227619, 1965500362, 1785842993,
+    2361156313, 2175211271, 2099713036, 1441002434, 2337970661, 2205039390, 2096377602, 2062451796,
+    1912854351, 2393227619, 1965500362, 1441002434, 2337970661, 2205039390, 2361156313, 1785842993,
+    2175211271, 2099713036, 1785842993, 2361156313, 1278707801, 2338136843, 2088767937, 2062451796,
+    2096377602, 2005925015, 1582313143, 2089335966, 1658044359, 1441002434, 2361059570, 1614560474,
+    2384255187, 1649906969, 2062451796, 2096377602, 2005925015, 1582313143, 1785842993, 2361156313,
+    2338136843, 2088767937, 1278707801, 2089335966, 1658044359, 1441002434, 2384255187, 1649906969,
+    2361059570, 1614560474, 1785842993, 2361156313, 1278707801, 2088767937, 2338136843, 1582313143,
+    2062451796, 2096377602, 2005925015, 1441002434, 2361059570, 1614560474, 1649906969, 2384255187,
+    2089335966, 1658044359, 1658044359, 2089335966, 2384255187, 1649906969, 1614560474, 2361059570,
+    1441002434, 2005925015, 2096377602, 2062451796, 1582313143, 2338136843, 2088767937, 1278707801,
+    2361156313, 1785842993, 1614560474, 2361059570, 1649906969, 2384255187, 1441002434, 1658044359,
+    2089335966, 1278707801, 2088767937, 2338136843, 2361156313, 1785842993, 1582313143, 2005925015,
+    2096377602, 2062451796, 1649906969, 2384255187, 1614560474, 2361059570, 1441002434, 1658044359,
+    2089335966, 1582313143, 2005925015, 2096377602, 2062451796, 2088767937, 2338136843, 1278707801,
+    2361156313, 1785842993, 1278707801, 2088767937, 2338136843, 2006174161, 2361059570, 1614560474,
+    1649906969, 2384255187, 1547799317, 2089335966, 2368941967, 1649906969, 2361059570, 1582313143,
+    2088767937, 2088767937, 1614560474, 2361059570, 1649906969, 2384255187, 1547799317, 2089335966,
+    1278707801, 2088767937, 2338136843, 2006174161, 1649906969, 2368941967, 2361059570, 1582313143,
+    2088767937, 2088767937, 1278707801, 2338136843, 2088767937, 2006174161, 2089335966, 2361059570,
+    1614560474, 2384255187, 1649906969, 1547799317, 1582313143, 2088767937, 2088767937, 2368941967,
+    1649906969, 2361059570, 1649906969, 2368941967, 2088767937, 2088767937, 1582313143, 1547799317,
+    1649906969, 2384255187, 1614560474, 2089335966, 2006174161, 2088767937, 2338136843, 1278707801,
+    2088767937, 2088767937, 1582313143, 2368941967, 1649906969, 2006174161, 2338136843, 2088767937,
+    1278707801, 2089335966, 1547799317, 2384255187, 1649906969, 1614560474, 2088767937, 2088767937,
+    1582313143, 1649906969, 2368941967, 2089335966, 1547799317, 2384255187, 1649906969, 1614560474,
+    2006174161, 2338136843, 2088767937, 1278707801, 2006174161, 2332287285, 1547900778, 2088767937,
+    2088767937, 1965500362, 2368941967, 1649906969, 2377815142, 2065661080, 2331862617, 2088767937,
+    2391508649, 1633485948, 2391508649, 1633485948, 2088767937, 2088767937, 1965500362, 2368941967,
+    1649906969, 2006174161, 2332287285, 1547900778, 2331862617, 2377815142, 2065661080, 2088767937,
+    2006174161, 2332287285, 1547900778, 2368941967, 1649906969, 2088767937, 2088767937, 1965500362,
+    1633485948, 2391508649, 2391508649, 1633485948, 2377815142, 2065661080, 2331862617, 2088767937,
+    2331862617, 2065661080, 2377815142, 1965500362, 2088767937, 1649906969, 2368941967, 1547900778,
+    2332287285, 2006174161, 1633485948, 2391508649, 1633485948, 2391508649, 2065661080, 2377815142,
+    2331862617, 1547900778, 2332287285, 2006174161, 1649906969, 2368941967, 1965500362, 2088767937,
+    2331862617, 2065661080, 2377815142, 1649906969, 2368941967, 1965500362, 2088767937, 1547900778,
+    2332287285, 2006174161, 2332287285, 1547900778, 2276617383, 1965864402, 1633485948, 2391508649,
+    2391508649, 1633485948, 1658044359, 2377815142, 2065661080, 2331862617, 1614560474, 2368191487,
+    1633485948, 2391508649, 1633485948, 2391508649, 1658044359, 2065661080, 2377815142, 2331862617,
+    1547900778, 2332287285, 2276617383, 1965864402, 1614560474, 2368191487, 2332287285, 1547900778,
+    2276617383, 1965864402, 2377815142, 2065661080, 2331862617, 2391508649, 1633485948, 2391508649,
+    1633485948, 1658044359, 2368191487, 1614560474, 1614560474, 2368191487, 1658044359, 2331862617,
+    2065661080, 2377815142, 1965864402, 2276617383, 1547900778, 2332287285, 2368191487, 1614560474,
+    1965864402, 2276617383, 2332287285, 1547900778, 2331862617, 2377815142, 2065661080, 1658044359,
+    2368191487, 1614560474, 2331862617, 2065661080, 2377815142, 1658044359, 1965864402, 2276617383,
+    1547900778, 2332287285, 2276617383, 1965864402, 1913942305, 2090089759, 1658071322, 2368191487,
+    1614560474, 2368191487, 1614560474, 1965864402, 2276617383, 1913942305, 2090089759, 1658071322,
+    2276617383, 1965864402, 1913942305, 2090089759, 1658071322, 1614560474, 2368191487, 2368191487,
+    1614560474, 1658071322, 2090089759, 1913942305, 1965864402, 2276617383, 1658071322, 2090089759,
+    1913942305, 2276617383, 1965864402, 1614560474, 2368191487, 1614560474, 2368191487, 1658071322,
+    2090089759, 1913942305, 1965864402, 2276617383, 1913942305, 2090089759, 1658071322, 1441549410,
+    2274789459, 2370581216, 1649906969, 1658071322, 2090089759, 1913942305, 1441549410, 2274789459,
+    1649906969, 2370581216, 1913942305, 2090089759, 1658071322, 2274789459, 1441549410, 2370581216,
+    1649906969, 1649906969, 2370581216, 1441549410, 2274789459, 1658071322, 2090089759, 1913942305,
+    2370581216, 1649906969, 2274789459, 1441549410, 1913942305, 2090089759, 1658071322, 1649906969,
+    2370581216, 2274789459, 1441549410, 1658071322, 2090089759, 1913942305, 2274789459, 1441549410,
+    2370581216, 1649906969, 1584275694, 2178364813, 2068134622, 2370581216, 1649906969, 2274789459,
+    1441549410, 1584275694, 2178364813, 2068134622, 1441549410, 2274789459, 2370581216, 1649906969,
+    2178364813, 1584275694, 2068134622, 2068134622, 1584275694, 2178364813, 1649906969, 2370581216,
+    2274789459, 1441549410, 2068134622, 2178364813, 1584275694, 1441549410, 2274789459, 1649906969,
+    2370581216, 2068134622, 2178364813, 1584275694, 1649906969, 2370581216, 1441549410, 2274789459,
+    2178364813, 1584275694, 2068134622, 1790635097, 2361156313, 1618308088, 2368191487, 2068134622,
+    2178364813, 1584275694, 1790635097, 2361156313, 1618308088, 2368191487, 1584275694, 2178364813,
+    2068134622, 2361156313, 1790635097, 2368191487, 1618308088, 1618308088, 2368191487, 1790635097,
+    2361156313, 2068134622, 2178364813, 1584275694, 2368191487, 1618308088, 2361156313, 1790635097,
+    1584275694, 2178364813, 2068134622, 2368191487, 1618308088, 2361156313, 1790635097, 2068134622,
+    1584275694, 2178364813, 2361156313, 1790635097, 2368191487, 1618308088, 1278707801, 2218485832,
+    2368191487, 1618308088, 2361156313, 1790635097, 2218485832, 1278707801, 1790635097, 2361156313,
+    1618308088, 2368191487, 1278707801, 2218485832, 2218485832, 1278707801, 2368191487, 1618308088,
+    2361156313, 1790635097, 2218485832, 1278707801, 1790635097, 2361156313, 1618308088, 2368191487,
+    2218485832, 1278707801, 1618308088, 2368191487, 1790635097, 2361156313, 1278707801, 2218485832,
+    2085465700, 2096377602, 2218485832, 1278707801, 2085465700, 2096377602, 1278707801, 2218485832,
+    2096377602, 2085465700, 2085465700, 2096377602, 2218485832, 1278707801, 2096377602, 2085465700,
+    2218485832, 1278707801, 2096377602, 2085465700, 2218485832, 1278707801, 2096377602, 2085465700,
+    1633485948, 2384255187, 2096377602, 2085465700, 2384255187, 1633485948, 2085465700, 2096377602,
+    1633485948, 2384255187, 2384255187, 1633485948, 2096377602, 2085465700, 1633485948, 2384255187,
+    2085465700, 2096377602, 2384255187, 1633485948, 2085465700, 2096377602, 1633485948, 2384255187,
+    1633485948, 2384255187, 1633485948, 2384255187, 2384255187, 1633485948, 2384255187, 1633485948,
+    2384255187, 1633485948,
+]
 
 
-def in_V(p):
-    a, b = p
-    return (a + b) % 2 == 0 and b % 3 in (0, 1)
+def neighbours(cell):
+    i, j, o = cell
+    if o == 0:
+        return ((i, j, 1), (i - 1, j, 1), (i, j - 1, 1))
+    return ((i, j, 0), (i + 1, j, 0), (i, j + 1, 0))
 
 
-def in_V1(p):
-    a, b = p
-    return (a + b) % 2 == 0 and b % 3 in (0, 2)
-
-
-def color(p):
-    # For p in V, colour is 0 if b mod 3 == 0, otherwise 1.
-    return p[1] % 3
-
-
-def nbrs(p):
-    d = D0 if color(p) == 0 else D1
-    return [(p[0] + a, p[1] + b) for a, b in d]
-
-
-def ball(R):
-    """All honeycomb vertices at graph distance at most R from (0,0)."""
-    dist = {(0, 0): 0}
-    q = deque([(0, 0)])
+def dist_le(root, radius):
+    """All cells within graph distance `radius` of root, with distances."""
+    d = {root: 0}
+    q = deque([root])
     while q:
-        p = q.popleft()
-        if dist[p] >= R:
+        c = q.popleft()
+        if d[c] == radius:
             continue
-        for r in nbrs(p):
-            if r not in dist:
-                dist[r] = dist[p] + 1
-                q.append(r)
-    return set(dist)
+        for nb in neighbours(c):
+            if nb not in d:
+                d[nb] = d[c] + 1
+                q.append(nb)
+    return d
 
 
-def apply_map(M, p):
-    a, b = p
-    if M == "id":
-        return (a, b)
-    if M == "r120":
-        return (-(a + b) // 2, (3 * a - b) // 2)
-    if M == "r240":
-        a1, b1 = -(a + b) // 2, (3 * a - b) // 2
-        return (-(a1 + b1) // 2, (3 * a1 - b1) // 2)
-    if M == "sv":
-        return (-a, b)
-    if M == "svr120":
-        return apply_map("sv", apply_map("r120", p))
-    if M == "svr240":
-        return apply_map("sv", apply_map("r240", p))
-    if M == "r60":
-        # Isometry from a colour-1 rooted lattice to the canonical colour-0 root.
-        return ((a - b) // 2, (3 * a + b) // 2)
-    raise ValueError(M)
+def closure(radius):
+    """All types reachable from the empty type, with branch types.
 
-
-# Point group of the honeycomb fixing a colour-0 vertex and preserving V.
-GROUP = ["id", "r120", "r240", "sv", "svr120", "svr240"]
-
-
-def canon(F):
-    """Canonical representative of a forbidden set under the point group."""
-    imgs = []
-    for M in GROUP:
-        imgs.append(tuple(sorted(apply_map(M, p) for p in F)))
-    return min(imgs)
-
-
-def make_state(F):
-    F = set(F)
-    assert (0, 0) not in F
-    for p in F:
-        assert in_V(p), p
-    return canon(F)
-
-
-def transition(F, B):
-    """Return (kind, child_states) for a canonical forbidden set F."""
-    allowed = [d for d in D0 if d not in F]
-    if len(allowed) == 0:
-        return ("k0", [])
-    if len(allowed) == 1:
-        d = allowed[0]
-        I = set()
-        for p in F:
-            I.add((p[0] - d[0], p[1] - d[1]))
-        I.add((-d[0], -d[1]))  # parent root is absent from the child
-        J = set(apply_map("r60", p) for p in I)
-        J = {p for p in J if p in B}  # truncate to radius R
-        return ("k1", [make_state(J)])
-    if len(allowed) == 2:
-        d1, d2 = sorted(allowed)
-        children = []
-        for d, sib in ((d1, d2), (d2, d1)):
-            I = set()
-            for p in F:
-                I.add((p[0] - d[0], p[1] - d[1]))
-            I.add((-d[0], -d[1]))          # parent root absent
-            I.add((sib[0] - d[0], sib[1] - d[1]))  # sibling root absent
-            J = set(apply_map("r60", p) for p in I)
-            J = {p for p in J if p in B}
-            children.append(make_state(J))
-        return ("k2", children)
-    raise ValueError(("more than two allowed neighbours", allowed, F))
-
-
-def build_types(R):
-    B = ball(R)
-    # Bui's type (g): root at (0,0), forbidden crosses F_g.
-    Fg = {(-1, -3), (0, -2), (1, -3), (2, -2)}
-    base = make_state(Fg)
-    states = {base: 0}
-    order = [base]
-    transitions = {}
-    q = deque([base])
+    A type is (root orientation, frozenset of forbidden cells), the
+    root being normalised to (0, 0, o).  For each non-forbidden
+    neighbour v of the root, the branch type forbids the old
+    forbidden set, the old root and the sibling neighbours, shifted
+    so v is the new root and truncated to distance `radius`.
+    """
+    start = (0, frozenset())
+    types = [start]
+    index = {start: 0}
+    trans = {}
+    q = deque([start])
     while q:
-        F = q.popleft()
-        kind, children = transition(set(F), B)
-        transitions[F] = (kind, children)
-        for c in children:
-            if c not in states:
-                states[c] = len(order)
-                order.append(c)
-                q.append(c)
-    return states, order, transitions, base
-
-
-def brute_force_T(nmax):
-    """Count fixed polyiamonds up to translation for sizes 1..nmax."""
-    def canonical(S):
-        vmin = min(S)
-        rep = (0, 0) if vmin[1] % 3 == 0 else (1, 1)
-        t = (rep[0] - vmin[0], rep[1] - vmin[1])
-        return tuple(sorted((a + t[0], b + t[1]) for a, b in S))
-
-    sets = {canonical(((0, 0),)), canonical(((1, 1),))}
-    counts = [len(sets)]
-    for _ in range(1, nmax):
-        nxt = set()
-        for S in sets:
-            Sset = set(S)
-            for p in S:
-                for q in nbrs(p):
-                    if q not in Sset:
-                        nxt.add(canonical(Sset | {q}))
-        sets = nxt
-        counts.append(len(sets))
-    return counts
-
-
-def ceil_div(n, d):
-    return (n + d - 1) // d
+        t = q.popleft()
+        o, forbidden = t
+        root = (0, 0, o)
+        free = [v for v in neighbours(root) if v not in forbidden]
+        branches = []
+        for v in free:
+            forb = set(forbidden) | {root} | {u for u in free if u != v}
+            shifted = {(i - v[0], j - v[1], oo) for (i, j, oo) in forb}
+            new_root = (0, 0, v[2])
+            near = dist_le(new_root, radius)
+            kept = frozenset(c for c in shifted if c in near and c != new_root)
+            branch_type = (v[2], kept)
+            branches.append(branch_type)
+            if branch_type not in index:
+                index[branch_type] = len(types)
+                types.append(branch_type)
+                q.append(branch_type)
+        trans[t] = branches
+    return types, [[index[b] for b in trans[t]] for t in types]
 
 
 def main():
-    # Small-n sanity check of the lattice model.
-    assert brute_force_T(8) == [2, 3, 6, 14, 36, 94, 250, 675]
-
-    R = 5
-    states, order, transitions, base = build_types(R)
-    n = len(order)
-    assert n == 85
-
-    # Transition table as indices in order[].
-    idx = []
-    for F in order:
-        kind, children = transitions[F]
-        idx.append((kind, [states[c] for c in children]))
-
-    # Exact rational supersolution witness:
-    #   U_i = M_i / D, growth factor r = RP / RQ = 359 / 100,
-    # satisfying U_i >= 1 + (RQ/RP) * product(children U).
-    # Iterate the monotone map starting from 0, rounding up exactly.
-    RP, RQ, D = 359, 100, 10 ** 6
-    M = [0] * n
-    for _ in range(100000):
-        newM = [0] * n
-        maxdiff = 0
-        for i, (kind, ch) in enumerate(idx):
-            if kind == "k0":
-                v = D + ceil_div(RQ * D, RP)
-            elif kind == "k1":
-                v = D + ceil_div(RQ * M[ch[0]], RP)
-            else:
-                v = D + ceil_div(RQ * M[ch[0]] * M[ch[1]], RP * D)
-            newM[i] = v
-            d = abs(v - M[i])
-            if d > maxdiff:
-                maxdiff = d
-        M = newM
-        if maxdiff == 0:
-            break
-    else:
-        raise AssertionError("supersolution iteration did not converge")
-
-    # Exact integer verification of every supersolution inequality:
-    # RP * M_i * D >= RP * D^2 + RQ * M_child ... (times D for k1).
-    for i, (kind, ch) in enumerate(idx):
-        lhs = RP * M[i] * D
-        if kind == "k0":
-            rhs = RP * D * D + RQ * D * D
-        elif kind == "k1":
-            rhs = RP * D * D + RQ * M[ch[0]] * D
-        else:
-            rhs = RP * D * D + RQ * M[ch[0]] * M[ch[1]]
-        assert lhs >= rhs, (i, kind, ch)
-
-    hi = Fraction(RP, RQ)
-    assert hi == Fraction("3.59")
-    lo = Fraction("2.85")
-    assert lo < hi
-
-    def exact_decimal(q):
-        scaled = q * 100
-        assert scaled.denominator == 1
-        v = scaled.numerator
-        sign = "-" if v < 0 else ""
-        v = abs(v)
-        return f"{sign}{v // 100}.{v % 100:02d}"
-
-    print(json.dumps({"interval": [exact_decimal(lo), exact_decimal(hi)]}))
+    types, branches = closure(R)
+    assert len(types) == len(CERT), (len(types), len(CERT))
+    g = [Fraction(n, DENOM) for n in CERT]
+    x = 1 / ALPHA
+    worst = None
+    for i, bs in enumerate(branches):
+        prod = Fraction(1)
+        for b in bs:
+            prod *= g[b]
+        margin = g[i] - (1 + x * prod)
+        assert margin >= 0, (i, margin)
+        if worst is None or margin < worst:
+            worst = margin
+    print(f"types: {len(types)} (radius {R})")
+    print(f"exact rational supersolution verified for alpha = {ALPHA}")
+    print(f"smallest margin: {float(worst):.3e}")
+    print(json.dumps({"interval": ["2.8578", "3.588"]}))
 
 
 if __name__ == "__main__":
