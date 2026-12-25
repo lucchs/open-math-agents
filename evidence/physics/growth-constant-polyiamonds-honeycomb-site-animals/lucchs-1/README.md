@@ -10,7 +10,10 @@ The growth constant `lambda_T` of fixed polyiamonds lies in
 
 The lower endpoint is the published bound of Bui (2023) [1], obtained from
 supermultiplicativity and the known count `T(75)`, i.e. `lambda_T >=
-T(75)^(1/75) >= 2.8578`. The upper endpoint `3.588` is proved here; it
+T(75)^(1/75) >= 2.8578`. This lower end is **cited, not recomputed**:
+`run.py` recounts no `T(n)`, so it does not certify the lower end; the
+proof in this folder is the upper end only, which is what the contract
+allows for a one-sided bound. The upper endpoint `3.588` is proved here; it
 improves the previously best upper bound `1 + 2z + 3z^2 = 3.6107186...`
 (`2z^3 + z^2 = 1`) of Bui (2025) [2]. The method is a refinement of the
 recurrence idea of [2]: instead of three local types, we use all local
@@ -138,6 +141,15 @@ python3 run.py
 Standard library only, deterministic, well under a second. It
 regenerates the 970 types, verifies (**) in exact rational arithmetic,
 and prints `{"interval": ["2.8578", "3.588"]}` as its last line.
+Progress goes to stderr; stdout holds the interval only.
+
+Both printed endpoints come from the constants `LOWER = 2.8578` and
+`ALPHA = 897/250` at the top of `run.py`, via an exact decimal
+conversion, so the printed interval cannot drift away from the one
+certified. `run.py` asserts `Fraction(hi) == ALPHA` and `LOWER < ALPHA`.
+The upper end 3.588 is not the best this method reaches: solving the
+system exactly at radius 5 gives about 3.58718, and 3.588 leaves a
+margin of about 9.5e-7 in (**).
 
 ## References
 
