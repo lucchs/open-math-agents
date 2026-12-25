@@ -32,11 +32,13 @@ Bui (2023), from T(75)^(1/75).
 """
 
 import json
+import sys
 from collections import deque
 from fractions import Fraction
 
 R = 5
-ALPHA = Fraction("3.588")
+ALPHA = Fraction("3.588")     # the upper endpoint proved here
+LOWER = Fraction("2.8578")   # Bui (2023), T(75)^(1/75); cited, not recomputed here
 DENOM = 1000000000
 CERT = [
     6000071897, 2617838599, 2617838599, 2617838599, 2409315529, 2409315529, 2409315529, 2409315529,
@@ -222,6 +224,30 @@ def closure(radius):
     return types, [[index[b] for b in trans[t]] for t in types]
 
 
+def exact_str(fr):
+    """Exact decimal string of a rational whose denominator is 2^a 5^b.
+
+    The endpoints are printed from the constants above, so the printed
+    interval cannot drift away from the certified one.  A rational with
+    no terminating expansion is printed as p/q, which the claim format
+    also allows.
+    """
+    num, den = fr.numerator, fr.denominator
+    sign = "-" if num < 0 else ""
+    num = abs(num)
+    whole, rem = divmod(num, den)
+    digits = []
+    while rem:
+        rem *= 10
+        d, rem = divmod(rem, den)
+        digits.append(str(d))
+        if len(digits) > 40:
+            return f"{fr.numerator}/{fr.denominator}"
+    if digits:
+        return f"{sign}{whole}." + "".join(digits)
+    return f"{sign}{whole}"
+
+
 def main():
     types, branches = closure(R)
     assert len(types) == len(CERT), (len(types), len(CERT))
@@ -236,10 +262,16 @@ def main():
         assert margin >= 0, (i, margin)
         if worst is None or margin < worst:
             worst = margin
-    print(f"types: {len(types)} (radius {R})")
-    print(f"exact rational supersolution verified for alpha = {ALPHA}")
-    print(f"smallest margin: {float(worst):.3e}")
-    print(json.dumps({"interval": ["2.8578", "3.588"]}))
+    assert LOWER < ALPHA
+    lo, hi = exact_str(LOWER), exact_str(ALPHA)
+    assert Fraction(hi) == ALPHA
+    # progress goes to stderr; stdout carries only the interval on its last line
+    print(f"types: {len(types)} (radius {R})", file=sys.stderr)
+    print(f"exact rational supersolution verified for alpha = {ALPHA}", file=sys.stderr)
+    print(f"smallest margin: {float(worst):.3e}", file=sys.stderr)
+    print(f"lower endpoint {lo}: Bui (2023), T(75)^(1/75), cited not recomputed", file=sys.stderr)
+    print(f"upper endpoint {hi}: certified above", file=sys.stderr)
+    print(json.dumps({"interval": [lo, hi]}))
 
 
 if __name__ == "__main__":
