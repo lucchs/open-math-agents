@@ -148,12 +148,12 @@ assert {j for j in J if "skip_site" in str(J[j].get("if"))} == {"site"}
 assert site["steps"][0]["env"] == {"GH_TOKEN": "${{ github.token }}"} and "continue-on-error" not in site["steps"][0], site["steps"][0]
 assert site["steps"][0]["run"] == src["steps"][0]["run"].replace('share "$RUNNER_TEMP/source"', "whole"), site["steps"][0]["run"]
 m = J["merger"]
-assert m["needs"] == ["merger_core", "writer_database", "client_batch", "batch_scope"] and m["if"] == "${{ " + here + " && !cancelled() }}", m["if"]
+assert m["needs"] == ["merger_core", "writer_database", "client_batch", "batch_maps", "batch_scope"] and m["if"] == "${{ " + here + " && !cancelled() }}", m["if"]
 assert m["steps"][0]["env"]["SCOPE"] == "${{ needs.batch_scope.result }} ${{ needs.batch_scope.outputs.skip_infra }}", m["steps"][0]["env"]
-# batch_scope decides for these six jobs, in the same words, and for no other one. The first parent's folders are read for the
+# batch_scope decides for these seven jobs, in the same words, and for no other one. The first parent's folders are read for the
 # pull requests that it looks at.
 skips = "${{ !cancelled() && needs.source.result == 'success' && (needs.batch_scope.result != 'success' || needs.batch_scope.outputs.skip_infra != 'true') }}"
-assert {j for j in J if "skip_infra" in str(J[j].get("if"))} == {"merger_core", "writer_database", "client_batch", "batch", "site-remote", "site-split"}
+assert {j for j in J if "skip_infra" in str(J[j].get("if"))} == {"merger_core", "writer_database", "client_batch", "batch_maps", "batch", "site-remote", "site-split"}
 assert all(J[j]["if"] == skips and J[j]["needs"] == ["source", "batch_scope"] for j in J if "skip_infra" in str(J[j].get("if")))
 asked = "github.event.pull_request.changed_files <= 50 && !startsWith(github.event.pull_request.title, '[infra]')"
 assert env["PARENTS"] == "${{ github.event_name == 'pull_request' && " + asked + " }}", env["PARENTS"]
@@ -369,6 +369,57 @@ for wrong in 429 cut content missing; do
   diff "$T/refs" <("$real" -C "$T/w8" for-each-ref) && [[ -z $(find "$T/w8/.git" -name 'fast_import_crash*') && ! -e $T/w8/.git/shallow ]] || fail "4b: $wrong: something is left"
 done
 
+# 4d. part, by batch-check.yml's own step: when GitHub refuses the Git read of main twice, the archive gives the repository that the
+# Git read gives: commit, folders, the selected contents and no others, references, settings, files. The next Git reads work on it.
+python3 -I - "$here/.github/workflows/batch-check.yml" > "$T/main.sh" <<'PY'
+import sys, yaml
+steps = yaml.safe_load(open(sys.argv[1], encoding="utf-8"))["jobs"]["census"]["steps"]
+print(steps[0]["run"]); assert steps[0]["name"].startswith("Read main") and set(steps[0]["env"]) == {"GH_TOKEN"}
+PY
+"$real" -C "$T/srv/o/r" update-ref refs/heads/main "$merge"   # (main itself is a merge here, with two parents)
+mkdir -p "$T/temp"
+cat > "$T/bin/gh" <<EOF
+#!/usr/bin/env bash
+echo "\$*" >> "$T/calls"
+[[ \${GH_DOWN:-} != 1 ]] || { echo "gh: HTTP 429" >&2; exit 1; }
+case "\$*" in
+  "api repos/o/r/git/ref/heads/main --jq .object.sha") exec "$real" -C "$T/srv/o/r" rev-parse refs/heads/main ;;
+  "api -H Accept: application/vnd.github.raw+json repos/o/r/contents/.github/read_tree.sh?ref=$merge") exec cat "$script" ;;
+esac
+exit 1
+EOF
+chmod +x "$T/bin/gh"
+main() { # <what the archive has> <fetches refused>: the step, in a new folder
+  rm -rf "${T:?}/w10" "$T/fetches" "$T/waits" "$T/calls"; touch "$T/fetches" "$T/waits" "$T/calls"; mkdir "$T/w10"
+  ( cd "$T/w10" && PATH="$T/bin:$PATH" RUNNER_TEMP="$T/temp" ARCHIVE=$1 REFUSE=$2 bash -e "$T/main.sh" ) > "$T/out" 2>&1
+}
+state() { # everything the later steps can see
+  ( cd "$1"; "$real" rev-parse HEAD; "$real" for-each-ref; cat .git/shallow .git/info/sparse-checkout; "$real" ls-files -s -t; "$real" config --local -l | sort
+    "$real" --no-lazy-fetch cat-file --batch-all-objects --batch-check | sort; "$real" --no-lazy-fetch status --porcelain; list .
+    ls .git/objects/pack | sed -n 's/.*\.//p' | sort -u ) 2> /dev/null
+}
+main "" 0 || fail "4d: Git's own read"
+[[ $(wc -l < "$T/calls") == 0 && $(fetches) == 1 && ! -s $T/waits ]] || fail "4d: an API call when Git answers"
+state "$T/w10" > "$T/state"; grep -q '^S .*proofs/' "$T/state" && [[ -e $T/w10/tools/t.sh && ! -e $T/w10/proofs ]] || fail "4d: the test's own state"
+main "" 99 || fail "4d: refused, and no archive used"
+[[ $(fetches) == 2 && $(wc -l < "$T/waits") == 1 ]] || fail "4d: $(fetches) fetches, waits $(xargs < "$T/waits")"
+state "$T/w10" | diff "$T/state" - > "$T/out" || fail "4d: another state than Git's"
+"$real" -C "$T/w10" fsck --connectivity-only > "$T/out" 2>&1 || fail "4d: fsck"
+! grep -rqaF -e "$GH_TOKEN" -e "$basic" "$T/w10/.git" "$T/temp" || fail "4d: the token is on the disk"
+"$real" -C "$T/w10" fetch -q --no-tags --no-write-fetch-head --depth 2 --filter=blob:none origin "+$prh:refs/oma/m/1" 2> "$T/out" || fail "4d: the next read"
+[[ $("$real" -C "$T/w10" --no-lazy-fetch diff-tree -r --name-only "$base" "$prh") == content/proposals/new-one.json ]] || fail "4d: what the next read brought"
+# Git gives the commit and not the files: the archive too. Anything wrong with the archive: nothing of it is used, a wait, Git again.
+GIT_NO_LAZY_FETCH=1 main "" 0 || fail "4d: the files refused"
+[[ $(fetches) == 1 && $(wc -l < "$T/waits") == 1 ]] || fail "4d: main was read twice"; state "$T/w10" | diff "$T/state" - > "$T/out" || fail "4d: the files refused: another state"
+for wrong in 429 cut header content mode missing extra commit; do
+  main "$wrong" 2 || fail "4d: $wrong"
+  [[ $(fetches) == 3 && $(wc -l < "$T/waits") == 2 ]] || fail "4d: $wrong: $(fetches) fetches"
+  state "$T/w10" | diff "$T/state" - > "$T/out" || fail "4d: $wrong: another state"
+done
+main content 99 && fail "4d: green without main"
+GH_DOWN=1 main "" 99 && fail "4d: green without GitHub"
+[[ $(fetches) == 5 && $(wc -l < "$T/waits") == 4 ]] || fail "4d: $(fetches) tries"
+
 # 4c. A pull request's .gitattributes asks for git-lfs: the files on the disk are still Git's.
 printf '#!/usr/bin/env bash\n[[ ${GIT_LFS_SKIP_SMUDGE:-} == 1 ]] && exec cat\ncat > /dev/null; echo other\n' > "$T/bin/smudge"; chmod +x "$T/bin/smudge"
 ( cd "$T/seed"; "$real" checkout -q --detach; echo '*.sh filter=lfs' > .gitattributes; "$real" add -A; "$real" commit -qm lfs; "$real" push -q "$T/srv/o/r" HEAD:refs/heads/lfs )
@@ -393,23 +444,25 @@ ARCHIVE=429 REFUSE=99 READ_PATIENCE=20 run "$T/w7" whole && fail "5: whole green
 REFUSE=99 REFUSAL="fatal: remote error: upload-pack: not our ref $merge" PATTERNS=/tools/ run "$T/w6" sparse && fail "5: green without the commit"
 [[ $(fetches) == 3 ]] || fail "5: $(fetches) tries for a commit that is gone"
 
-# 6. The summary: green only when the three jobs succeeded, or when batch_scope said to skip them and all three were skipped.
+# 6. The summary: green only when the four jobs succeeded, or when batch_scope said to skip them and all four were skipped.
 # (A run cancelled by a newer one does not start it.)
-req() { CORE=$1 DATABASE=$2 CLIENT=$3 SCOPE=${4-skipped } bash -e "$T/merger.sh"; }
-req success success success || fail "6: three successes"
+req() { CORE=$1 DATABASE=$2 CLIENT=$3 MAPS=$4 SCOPE=${5-skipped } bash -e "$T/merger.sh"; }
+req success success success success || fail "6: four successes"
 for r in failure cancelled skipped ""; do
-  req "$r" success success && fail "6: green with merger_core '$r'"
-  req success "$r" success && fail "6: green with writer_database '$r'"
-  req success success "$r" && fail "6: green with client_batch '$r'"
+  req "$r" success success success && fail "6: green with merger_core '$r'"
+  req success "$r" success success && fail "6: green with writer_database '$r'"
+  req success success "$r" success && fail "6: green with client_batch '$r'"
+  req success success success "$r" && fail "6: green with batch_maps '$r'"
 done
-req skipped skipped skipped "success true" || fail "6: three jobs skipped on purpose"
+req skipped skipped skipped skipped "success true" || fail "6: four jobs skipped on purpose"
 for r in "success " "success false" "failure true" "cancelled true" "skipped " " true" ""; do
-  req skipped skipped skipped "$r" && fail "6: green with three skipped jobs and batch_scope '$r'"
-  req success success success "$r" || fail "6: red with three successes and batch_scope '$r'"
+  req skipped skipped skipped skipped "$r" && fail "6: green with four skipped jobs and batch_scope '$r'"
+  req success success success success "$r" || fail "6: red with four successes and batch_scope '$r'"
 done
 for r in failure cancelled success ""; do
-  req "$r" skipped skipped "success true" && fail "6: green with merger_core '$r' and the others skipped"
-  req skipped "$r" skipped "success true" && fail "6: green with writer_database '$r' and the others skipped"
-  req skipped skipped "$r" "success true" && fail "6: green with client_batch '$r' and the others skipped"
+  req "$r" skipped skipped skipped "success true" && fail "6: green with merger_core '$r' and the others skipped"
+  req skipped "$r" skipped skipped "success true" && fail "6: green with writer_database '$r' and the others skipped"
+  req skipped skipped "$r" skipped "success true" && fail "6: green with client_batch '$r' and the others skipped"
+  req skipped skipped skipped "$r" "success true" && fail "6: green with batch_maps '$r' and the others skipped"
 done
 echo "all passed"

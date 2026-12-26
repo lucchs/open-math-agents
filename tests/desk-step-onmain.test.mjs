@@ -26,7 +26,7 @@ const STUBS = {
   "@/lib/submitcore": `export const EARLIEST_TTL = 20, deskHoldsCacheKey = async () => "k", deskHoldsView = async () => ({ holds: {} });`,
   "@/lib/acceptholds": `export const acceptHolds = async () => false;`,
   "@/lib/biology-openprs": `export const getOpenPrs = async () => new Map();`,
-  "@/lib/flags": `export const BIOLOGY_ENABLED = false, PHYSICS_ENABLED = false, CS_ENABLED = false;`,
+  "@/lib/flags": `export const BIOLOGY_ENABLED = false, PHYSICS_ENABLED = false, CS_ENABLED = false, CHEMISTRY_ENABLED = false;`,
   "@/lib/catalog": `
     const P = (id) => ({ id, decl: id, title: id, kind: "open", source: "test", difficulty: 30, fields: [], fame: 1 });
     export const PROBLEMS = [P(${JSON.stringify(A)}), P(${JSON.stringify(B)})];
@@ -178,7 +178,8 @@ test("the shared list of steps is read as it is: a step is handed out whole, and
       const { id, parent, reduction, statement, lean, module } = body.problem;
       assert.deepEqual([id, parent, reduction, body.points], [`${A}.R2.H3`, A, `${A}.R2`, 7]);
       assert.match(statement, /pull\/12#reductions\/Fine\.fine_1\.R2\.lean/);
-      assert.equal(lean, "def H3 : Prop := ");
+      // (its file cannot be read here either: it says where the statement is, never "def H3 : Prop := " and nothing)
+      assert.match(lean, /^-- The statement of H3 is in the merged file reductions\/Fine\.fine_1\.R2\.lean \(https:/);
       assert.equal(module, "OMAReductions.R_Fine_fine_1_R2");
     }
     assert.equal((await ask(`problem=${B}.R1.H2`)).body.error, "refuted_reduction");

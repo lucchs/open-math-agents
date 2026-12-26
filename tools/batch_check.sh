@@ -357,6 +357,7 @@ sandbox() {  # $1 work dir, $2 require-cap: only inside a memory cap
 # too little time left, as a check with no verdict, which is made again in full. Two checks of one file that disagree stop reuse for the job.
 # A check made alone (a second try, a last attempt) reuses nothing.
 REUSE_LIMIT=3400   # seconds for one file, as lean_check's own limit
+REUSE_FULL_MIN=3060   # seconds a full check after a rejection with reuse must have: tools/check.sh's 60 + 1200 + 1800
 reuse_store() { printf '%s' "${OMA_PREREQ_STORE:-$BC/prereqs}"; }
 reuse_wanted() {  # $1 work dir
   [[ ${OMA_PREREQ_REUSE:-0} == 1 && -n ${OMA_FC:-} && -s $1/lint.json && -f $1/root/tools/prereq_store.py ]] || return 1
@@ -427,7 +428,9 @@ reuse_check() {  # as lean_check
   with=$(reuse_verdict "$W")
   [[ $with != accepted ]] || return 0
   spent=$(( SECONDS - began ))
-  if (( spent < REUSE_LIMIT / 4 )); then
+  # (checked again in full only with at least check.sh's own time left, REUSE_FULL_MIN: its stages' limits, 60 + 1200
+  # + 1800 s; before 25 Dec up to REUSE_LIMIT / 4 spent, which left a full check as little as 2,550 s)
+  if (( REUSE_LIMIT - spent >= REUSE_FULL_MIN )); then
     local unsettled=0; ! reuse_unsettled "$W" || unsettled=1
     LEAN_LIMIT=$(( REUSE_LIMIT - spent )) lean_check "$@"
     full=$(reuse_verdict "$W")
@@ -578,7 +581,9 @@ lean_check() {  # $1 work dir, $2 require-cap
     { tail -c 8192 "$W/sandbox.log" | LC_ALL=C tr -d '\000' | LC_ALL=C grep -av '^check times: ' | tail -n 6 |
         LC_ALL=C sed 's/::/:%3A/g; s/##/#%23/g; s/$/ | /' | LC_ALL=C tr -d '\n' | LC_ALL=C tr -c '[:print:]' ' ' |
         tail -c 600; } > "$W/tail" 2>/dev/null || true
-    if [ "$RC" = 137 ] && [ "${#CAP[@]}" -gt 0 ]; then printf '{"verdict":"fault","reason":"checker produced no verdict: out of memory (over %s)"}' "$CHECK_MEM" > "$W/verdict.json"
+    if [ "$RC" = 137 ] && [ "${#CAP[@]}" -gt 0 ]; then
+      [ ! -e "$BC/pub/killed" ] || echo "$CHECK_MEM" >> "$BC/pub/killed"   # (counted: .github/batch_counts.py)
+      printf '{"verdict":"fault","reason":"checker produced no verdict: out of memory (over %s)"}' "$CHECK_MEM" > "$W/verdict.json"
     else printf '{"verdict":"fault","reason":"checker produced no verdict (exit %s)"}' "$RC" > "$W/verdict.json"; fi
   fi
   rm -rf "$FW"
@@ -679,7 +684,14 @@ PY
       fi
     fi
   fi
-  if [ "$V" = fault ]; then
+  local retry_result=""
+  if [[ -n ${BATCH_ROUND:-} && -f "${WS:-.}/.github/merger-retry" ]]; then
+    retry_result=$(WS="$WS" python3 -I "$WS/tools/merger_retry.py" batch-result "$PR" "$H") || return 1
+    if [[ -n $retry_result ]]; then
+      OUT=$(jq -c --argjson retry "$retry_result" '. + {retry: $retry, rechecked: true}' <<< "$OUT") || return 1
+    fi
+  fi
+  if [ "$V" = fault ] && [[ -z $retry_result ]]; then
     local T; T=$(( $(cat "$BC/tries.$PR.$H" 2>/dev/null || echo 0) + 1 )); echo "$T" > "$BC/tries.$PR.$H"
     if [ "$T" -lt 3 ]; then log "#$PR ${H:0:10}: fault (attempt $T), retried later: $(printf '%s' "$OUT" | head -c 300)"; return 0; fi
   fi
@@ -707,13 +719,17 @@ PY
 # Retry explicit resource failures alone, or ambiguous failures when another
 # check could have competed for the runner.
 needs_solo_retry() {  # $1 work dir, $2 whether another check overlapped
+  # (a rejection with reuse too late for a full check, reuse_check: its "no verdict (exit 75)" is the limit's, retried
+  # alone, without reuse, as a time limit is)
+  local late=0; grep -qs 'to be checked again in full' "$1/reuse.note" && late=1
   python3 -I -c 'import json,sys
 try: d = json.load(open(sys.argv[1]))
 except Exception: sys.exit(1)
 r = d.get("reason") or ""
 resource = r.startswith(("timeout:", "checker produced no verdict: out of memory", "checker infrastructure:")) or (r.startswith("does not compile (exit ") and r.endswith(": killed)"))
+resource = resource or (sys.argv[3] == "1" and r == "checker produced no verdict (exit 75)")
 ambiguous = r.startswith(("does not compile", "compiler reported errors", "checker produced no verdict", "could not build"))
-sys.exit(0 if d.get("verdict") in ("rejected", "fault") and (resource or (sys.argv[2] == "1" and ambiguous)) else 1)' "$1/verdict.json" "$2"
+sys.exit(0 if d.get("verdict") in ("rejected", "fault") and (resource or (sys.argv[2] == "1" and ambiguous)) else 1)' "$1/verdict.json" "$2" "$late"
 }
 
 # CHECK_MEM_ALONE (default 13G): the memory cap of a check the runner runs alone (a second try, alone), where
@@ -1710,15 +1726,41 @@ hf_delivery_wave() {
 }
 
 # round_next: this job's next pull request of the round, "pr head merge" ($BATCH_ROUND: job, pr, head, merge commit, file).
-# Not one being checked or waiting for a check alone, nor one answered; after a fault it comes again, last, 3 times in all.
+# Not one being checked or waiting for a check alone (here or, hand_on, in the next round), nor one answered; after a fault it comes again, last, 3 times in all.
 round_next() {
   local job p h m _ best=3 pick="" busy=" ${LANE_ITEM[*]:-} ${SOLO[*]:-} "
   while read -r job p h m _; do
     [[ $job == "$SHARD" && $busy != *" $p $h $m "* ]] || continue
-    (( ${ROUND_RUNS[$p]:-0} < best )) && ! grep -q "^$p"$'\t'"$h" "$BC/done.tsv" "$BC/hf-wait.tsv" 2>/dev/null || continue
+    if [[ -f "${WS:-.}/.github/merger-retry" ]]; then
+      local retry_rc=0
+      WS="$WS" python3 -I "$WS/tools/merger_retry.py" batch-managed "$p" "$h" || retry_rc=$?
+      (( retry_rc < 2 )) || return 1
+      if (( retry_rc == 0 )); then (( ${ROUND_RUNS[$p]:-0} == 0 )) || continue; fi
+    fi
+    (( ${ROUND_RUNS[$p]:-0} < best )) && ! grep -q "^$p"$'\t'"$h" "$BC/done.tsv" "$BC/hf-wait.tsv" "$BC/pub/alone.tsv" "$BC/late.tsv" 2>/dev/null || continue
     best=${ROUND_RUNS[$p]:-0} pick="$p $h $m"
   done < "$BATCH_ROUND"
   echo "$pick"
+}
+
+# hand_on: the pull requests of this job's round that wait for a check alone, to the next round, which gives each one a
+# job's first turn (.github/batch_round.py). No verdict is kept of them here: the check that was not alone decides nothing.
+# One that had this first turn here and got no verdict is not handed on again, else it could take every round's for ever:
+# the census has counted the round as a try, and it comes back as any other without a verdict.
+hand_on() {
+  local item p h _
+  [[ -n ${BATCH_ROUND:-} ]] || return 0
+  for item in "${SOLO[@]}"; do
+    read -r p h _ <<< "$item"
+    if awk -v p="$p" '$2 == p && $6 == "alone" { found = 1 } END { exit !found }' "$BATCH_ROUND"; then
+      printf '%s\t%s\n' "$p" "$h" >> "$BC/late.tsv"
+      log "#$p ${h:0:10}: no verdict in this round, and no time to check it alone again"
+      continue
+    fi
+    printf '%s\t%s\t%s\n' "$p" "$h" "$(date -u +%s)" >> "$BC/pub/alone.tsv"
+    log "#$p ${h:0:10}: to check alone, first thing in the next round"
+  done
+  SOLO=()
 }
 
 worker() {
@@ -1741,6 +1783,9 @@ worker() {
     receipt_refresh_at=$(( $(date -u +%s) + 900 ))
   fi
   local -a SOLO=()
+  if [[ -n ${BATCH_ROUND:-} ]]; then   # (what an earlier round handed on: alone, before anything else)
+    mapfile -t SOLO < <(awk -v job="$SHARD" '$1 == job && $6 == "alone" { print $2, $3, $4 }' "$BATCH_ROUND")
+  fi
   local -A HF_SOLO=()
   local hf_rc
   local -A LANE_OVERLAP=() SHARED_EXTRA=()
@@ -1753,6 +1798,8 @@ worker() {
     t=$(check_times "$W") && log "#$P ${H:0:10} $t"
     t=$(check_tail "$W") && log "#$P ${H:0:10} $t"
     t=$(check_reuse "$W") && log "#$P ${H:0:10} $t"
+    # Resource isolation is part of this batch execution, including managed
+    # retries and unreadable ledgers. Only the final solo result is recorded.
     if { [[ -n ${SHARED_EXTRA[$L]:-} ]] && ! jq -e '.verdict == "accepted"' "$W/verdict.json" >/dev/null 2>&1; } ||
         { (( LANES > 1 )) && needs_solo_retry "$W" "${LANE_OVERLAP[$L]:-0}"; }; then
       SOLO+=("$P $H $M")
@@ -1781,6 +1828,8 @@ worker() {
     fi
     # a check to repeat alone: wait until the runner is free, then run it in the foreground
     if (( ${#SOLO[@]} )); then
+      # (a round's next one starts when its last job ends: a check alone, 30 minutes at most, does not start late)
+      if [[ -n ${BATCH_ROUND:-} ]] && (( $(date -u +%s) >= ${BATCH_ALONE_UNTIL:-$BATCH_DEADLINE} )); then hand_on; continue; fi
       [ "$(busy)" = 0 ] || { sleep 2; continue; }
       local P H M; read -r P H M <<< "${SOLO[0]}"; SOLO=("${SOLO[@]:1}")
       local T0; T0=$(date -u +%s)
@@ -1912,6 +1961,7 @@ worker() {
     fi
     LANE_PID[$L]=$!
   done
+  hand_on
   log "worker: stopped"
   touch "$BC/worker.done"
 }
@@ -1973,6 +2023,7 @@ publish() {  # one round: new verdicts go out at most once a minute; a round wai
 stop() {
   touch "$BC/stop"
   local I; for I in $(seq 1 "${STOP_WAIT:-600}"); do [ -e "$BC/worker.done" ] && break; sleep 1; done
+  [ ! -e "$BC/worker.done" ] || : > "$BC/pub/ended"   # (this job's counts are complete: .github/batch_counts.py)
   publish_now
   if grep -q 'check reuse: STOPPED' "$BC/worker.log" 2>/dev/null; then
     echo "::warning title=prerequisite reuse stopped::Checks disagreed. Review the worker log before enabling reuse again."
@@ -1992,7 +2043,7 @@ once() {  # $1 PR
     hf_route "$BC/w0" "$P" "$H" "$M" single 0 || hf_rc=$?
     case $hf_rc in
       0) : ;;
-      10) sandbox "$BC/w0" ;;
+      10) OMA_PREREQ_REUSE=0 sandbox "$BC/w0" ;;   # (one pull request's own check, as the merger's retries: no reuse, docs/prereq-reuse.md)
       *) echo "#$P: HF review pending" >&2; return 75 ;;
     esac
   fi

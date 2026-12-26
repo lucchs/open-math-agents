@@ -324,16 +324,20 @@ case "${1:-}" in
       # (its batches whose heads came from the shared heads, then or now: checked again before they turn a file away, as
       # when built)
       rm -f "$BC.open-paths.recheck" "$BC.open-paths.recheck.ls"
+      rm -f "$BC.open-paths.recheck.rest."*
       for x in "$BC.open-paths.good.tagged" "$BC.open-paths.tagged"; do if [[ -f $x ]]; then cat "$x" || return 1; fi; done |
         awk 'FILENAME == ARGV[1] { same[$1] = 1; next } ($1 in same) && !s[$1]++' "$BC.open-paths.same" - > "$BC.open-paths.tagged.t" &&
         mv -f "$BC.open-paths.tagged.t" "$BC.open-paths.tagged" || return 1
       rm -f "$BC.open-paths.same" "$BC.open-paths.expired"
+      rm -f "$BC.open-paths.main"
+      [[ ! -f $BC.open-paths.good.main ]] || cp -f "$BC.open-paths.good.main" "$BC.open-paths.main" || return 1
       : > "$BC.open-paths.partial"
     }
     no_map() {  # no map to go by: every batch of this pass's list unread
       : > "$BC.open-paths" && : > "$BC.open-paths.nohead" && : > "$BC.open-paths.partial" &&
         awk '$1 ~ /^[1-9][0-9]*$/ { print $1 }' "$BC.queue" > "$BC.open-paths.missing" || return 1
-      rm -f "$BC.open-paths.tagged" "$BC.open-paths.recheck" "$BC.open-paths.recheck.ls" "$BC.open-paths.expired"
+      rm -f "$BC.open-paths.tagged" "$BC.open-paths.recheck" "$BC.open-paths.recheck.ls" "$BC.open-paths.expired" "$BC.open-paths.main"
+      rm -f "$BC.open-paths.recheck.rest."*
     }
     while (( $(date +%s) < end )); do
       if (( ! first_pass && end - $(date +%s) < pass_min_left )); then
@@ -363,6 +367,8 @@ case "${1:-}" in
           cp -f "$BC.queue" "$BC.open-paths.good.queue" || map_ok_at=0   # (the batches it covers)
           rm -f "$BC.open-paths.good.tagged"   # (tools/batch_lib.sh open_blocker_first)
           [[ ! -f $BC.open-paths.tagged ]] || cp -f "$BC.open-paths.tagged" "$BC.open-paths.good.tagged" || map_ok_at=0
+          rm -f "$BC.open-paths.good.main"
+          [[ ! -f $BC.open-paths.main ]] || cp -f "$BC.open-paths.main" "$BC.open-paths.good.main" || map_ok_at=0
         fi
       elif (( map_ok_at > 0 )) && keep_last_map; then
         echo "the open batches could not be read this pass: the map from $(date -u -d "@$map_ok_at" +%H:%M:%S) kept (its batches still open, their heads the same; $(wc -l < "$BC.open-paths.missing") others unread)" >&2
@@ -378,6 +384,11 @@ case "${1:-}" in
       if (( sweep_only )); then cp -f "$BC.queue" "$BC.order"; BLOCKERS=0   # (it takes no batch: no blockers asked for)
       else blockers_order "$BC.queue" "$BC.order"; fi
       did=0; declare -A this_pass=(); li=0; blk_taken=0; ord_taken=0
+      unset skip_dead; declare -A skip_dead=()
+      if [[ ${BATCH_SKIP_DEAD:-0} == 1 ]] && (( ! NOLOCAL && ! sweep_only )) && [[ $BATCH_OPEN_PATHS != unavailable && -s $BC.open-paths.nohead ]]; then
+        while read -r dn _; do [[ $dn =~ ^[1-9][0-9]*$ ]] && skip_dead[$dn]=1; done < "$BC.open-paths.nohead"
+        (( ${#skip_dead[@]} == 0 )) || echo "$(date -u +%H:%M:%S) ${#skip_dead[@]} dead batches (no head on GitHub, or no history with main) passed over this pass (BATCH_SKIP_DEAD=1)" >&2
+      fi
       # Leave the blocker prefix and the filing-order map intact. Rank only
       # the normal work of this shard after a complete, fresh map. The dead batches (the map's .nohead: no head, cannot
       # land, never blockers) are set aside and keep their places (tools/batch_lib.sh order_live, order_put_back): the
@@ -409,6 +420,12 @@ case "${1:-}" in
         # of the pass, so slow blockers never take a whole pass; after that each keeps its place below)
         (( ! isblk || ($(date +%s) - pass_start) * 100 < pass_len * blk_share )) || continue
         (( $(date +%s) - ${tried[$n]:-0} >= ${BATCH_RETRY_MINUTES:-20} * 60 )) || continue
+        # a batch this pass's map found dead (its .nohead: no head on GitHub, or one sharing no history with main) cannot
+        # be read or land: BATCH_SKIP_DEAD=1 (repository variable; off by default) passes over it here, before it is held
+        # behind an unread batch (held_n) or takes its author's turn of the pass. 24 Dec loop runs: 1,171 such tries
+        # ("cannot fetch main and the pull request's head"), ~5 s each. Its head pushed again is unread in the next map,
+        # not dead, and is taken as before
+        [[ -z ${skip_dead[$n]:-} ]] || continue
         if [[ -n $unread ]] && open_unread_before "$unread" "$BC.open-paths" "$n" "${author:-}" "${_opened:-}"; then
           held_n=$(( held_n + 1 )); held_by=${held_by:-$OPEN_UNREAD_BY}; continue
         fi

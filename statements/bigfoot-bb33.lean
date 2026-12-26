@@ -49,6 +49,7 @@ def Halts {S : Type} (f : S → Option S) (s : S) : Prop :=
 /-- Starting from `(a, b, c) = (2, 1, 2)`, the Bigfoot process never stops
 (equivalently, the machine "Bigfoot" never halts on a blank tape). -/
 theorem main : ¬ Halts bigfoot (2, 1, 2) := by
+
   sorry
 
 end OMA.S_bigfoot_bb33

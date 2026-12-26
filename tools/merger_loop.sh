@@ -103,7 +103,7 @@ if [[ ${OMA_PUBLISHER_MIRROR:-} == 1 ]]; then
   export OMA_MIRROR_TOKEN OMA_SITE_BLOB_TOKEN
   export OMA_SITE_BLOB_URL OMA_SITE_BLOB_WORKERS OMA_LANE_OBJECT_DIR OMA_LANE_OBJECT_URL
   export OMA_LANE_OBJECT_ENDPOINT OMA_LANE_OBJECT_BUCKET OMA_LANE_OBJECT_PREFIX
-  export OMA_PUBLISHER_TURN_BYTES OMA_PUBLISHER_PREPARE_WORKERS
+  export OMA_PUBLISHER_TURN_BYTES OMA_PUBLISHER_PREPARE_WORKERS OMA_PUBLISHER_FETCH_HEADS
   export OMA_MIRROR_FINAL_CREDIT
 fi
 merger_files_sha() {  # $@ file names under base/tools: one sha1 over them (a missing file counts as a change)
@@ -222,6 +222,7 @@ source "$ROOT/base/tools/merger_order.sh" || exit 1
 source "$ROOT/base/tools/merger_pick.sh" || exit 1
 source "$ROOT/base/tools/merger_batch_dispatch.sh" || exit 1
 source "$ROOT/base/tools/merger_backoff.sh" || exit 1
+source "$ROOT/base/tools/merger_retry.sh" || exit 1
 # The merger's own check on hz1 (repository variable MERGER_CHECK: off by default, shadow, hz1; tools/merger_hz1.sh).
 # Off, or missing on an older main: nothing changes.
 if [[ -r "$ROOT/base/tools/merger_hz1.sh" ]] && source "$ROOT/base/tools/merger_hz1.sh"; then merger_hz1_setup; fi
@@ -595,6 +596,12 @@ restore_durable_writer() {
 # to the branch merger-state, as one commit that replaces the previous one, and read back by the next merger: a
 # hand-over used to drop the whole queue (2,805 items on 28 November). Git, not the API: no budget. Never main.
 state_save() {
+  local CHECKPOINT_LOCK=(-w 30) SHARED_LOCK=(-w 15)
+  if [[ -n ${OMA_RETRY_DEADLINE:-} && -f "$ROOT/base/.github/merger-retry" ]]; then
+    # The retry tick cannot wait for workers. A busy lock fails this save,
+    # leaving its intent uncheckpointed and preventing a POST this tick.
+    CHECKPOINT_LOCK=(-n); SHARED_LOCK=(-n)
+  fi
   local D="$ROOT/state_out" G="git -C $ROOT/base" T C F INTAKE_OFF; rm -rf "$D" && mkdir -p "$D" || return 1
   # An unreadable queue or receipt directory must leave the previous checkpoint in place.
   : > "$D/writer-turns.tsv" || return 1
@@ -603,7 +610,7 @@ state_save() {
   # A finishing worker must still have its row here if the receipt listing
   # below saw only its provisional run marker. Release the lock before Git I/O.
   (
-    flock -x -w 30 9 && ls "$ROOT/done" > "$D/done.list" || exit 1
+    flock -x "${CHECKPOINT_LOCK[@]}" 9 && ls "$ROOT/done" > "$D/done.list" || exit 1
     # An unresolved hold may have left the live queue before its archive arrived.
     # Carry the exact recovery target before matching saved writer turns to queued rows.
     if [[ -s "$ROOT/restored-queue.tsv" && -s "$ROOT/base/.github/merger-batch-recovery" ]]; then
@@ -616,7 +623,7 @@ state_save() {
   # Workers record publication before marking a review done. Snapshot in
   # reverse order so a completed review cannot lose its confirmation.
   (
-    flock -s -w 15 9 || exit 1
+    flock -s "${SHARED_LOCK[@]}" 9 || exit 1
     python3 -IS -c '
 import re, sys, time
 now = int(time.time())
@@ -637,7 +644,7 @@ for line in sys.stdin.buffer:
   # Snapshot the receipt cursor and credits under the same lock used by
   # recovery. A torn pair can lose a credit or replay a confirmed one.
   (
-    flock -s -w 15 9 || exit 1
+    flock -s "${SHARED_LOCK[@]}" 9 || exit 1
     if [[ -s "$ROOT/writer-receipt.cursor" ]]; then
       cp "$ROOT/writer-receipt.cursor" "$D/writer-receipt.cursor" || exit 1
     else
@@ -686,12 +693,21 @@ for line in sys.stdin.buffer:
     cp "$ROOT/publisher-finalized.cursor" "$D/publisher-finalized.cursor" || return 1
     FINAL_CURSOR=(publisher-finalized.cursor)
   fi
-  T=$(for F in queue.tsv publications.tsv done.list remerge.tsv rejected.txt credit_retry.txt credit_tries.txt credit_backfill.state writer-receipt.cursor writer-turns.tsv credit-intents.tsv flaghold.tsv saved vlog.txt status.txt writer-decisions.log writer-selection.json "${INTAKE_OFF[@]}" "${VOTE_STATE[@]}" "${FINAL_CURSOR[@]}"; do
+  local RETRY_STATE=()
+  if [[ -f "$ROOT/base/.github/merger-retry" ]]; then
+    OMA_RETRY_ROOT="$ROOT" python3 -I "$ROOT/base/tools/merger_retry.py" snapshot "$D" || return 1
+    RETRY_STATE=(merger-retry.jsonl merger-retry-quarantine.jsonl)
+  fi
+  T=$(for F in queue.tsv publications.tsv done.list remerge.tsv rejected.txt credit_retry.txt credit_tries.txt credit_backfill.state writer-receipt.cursor writer-turns.tsv credit-intents.tsv flaghold.tsv saved vlog.txt status.txt writer-decisions.log writer-selection.json "${INTAKE_OFF[@]}" "${VOTE_STATE[@]}" "${FINAL_CURSOR[@]}" "${RETRY_STATE[@]}"; do
         printf '100644 blob %s\t%s\n' "$($G hash-object -w "$D/$F")" "$F"; done | $G mktree) || return 1
   C=$($G -c user.name=oma-merger -c user.email=oma-merger@users.noreply.github.com commit-tree "$T" -m "merger state") || return 1
   # Round 8: a failed push is a failed save (it returned 0, so no caller's "could not save" line ever fired). The
   # checkpoint clock still moves on, so slow_poll retries after 120 s, as before, not every 10 s.
-  if timeout 60 $G push -q --force origin "$C:refs/heads/merger-state" 2>/dev/null; then
+  local PUSH=(timeout 60 $G push -q --force origin "$C:refs/heads/merger-state")
+  if [[ -n ${OMA_RETRY_DEADLINE:-} && -f "$ROOT/base/.github/merger-retry" ]]; then
+    PUSH=(env "OMA_RETRY_ROOT=$ROOT" python3 -I "$ROOT/base/tools/merger_retry.py" checkpoint-push "$C")
+  fi
+  if "${PUSH[@]}" 2>/dev/null; then
     echo "merger: state saved ($(wc -l < "$D/queue.tsv") queued)"; LAST_STATE=$(date -u +%s)
   else
     LAST_STATE=$(date -u +%s)
@@ -713,6 +729,20 @@ state_load() {  # a new merger (not a restart in place): what the previous one l
   done
   ref=$($G rev-parse --verify 'FETCH_HEAD^{commit}') && S=$($G show "$ref:saved") || return 1
   [[ $S =~ ^[1-9][0-9]{0,9}$ ]] || return 1
+  # Retry budgets/uncertain requests never expire with the general 12-hour queue.
+  if [[ -f "$ROOT/base/.github/merger-retry" ]]; then
+    local retry_tmp retry_quarantine
+    retry_tmp=$(mktemp "$ROOT/retry-load.XXXXXXXX") || return 1
+    retry_quarantine=$(mktemp "$ROOT/retry-quarantine.XXXXXXXX") || return 1
+    if $G cat-file -e "$ref:merger-retry-quarantine.jsonl" 2>/dev/null; then
+      $G show "$ref:merger-retry-quarantine.jsonl" > "$retry_quarantine" || return 1
+    fi
+    if $G cat-file -e "$ref:merger-retry.jsonl" 2>/dev/null; then
+      $G show "$ref:merger-retry.jsonl" > "$retry_tmp" || return 1
+      OMA_RETRY_ROOT="$ROOT" python3 -I "$ROOT/base/tools/merger_retry.py" restore "$retry_tmp" "$retry_quarantine" || return 1
+    fi
+    rm -f "$retry_tmp" "$retry_quarantine"
+  fi
   [ $(( $(date -u +%s) - S )) -lt 43200 ] || { echo "merger: saved state too old, ignored"; return 0; }
   D=$(mktemp -d "$ROOT/state-load.XXXXXXXX") || return 1
   files=$($G ls-tree --name-only "$ref") || return 1
@@ -1461,6 +1491,31 @@ verdict() {  # $1 run id, $2 head sha, $3 attempt, $4 url, $5 old (1/0), $6 slot
     keep_tracked_credit_intent
     rm -f "$ROOT/done/$ID.$ATT"; return 0
   fi
+  # Startup failures have no artifact. Queue their exact revision for the batch
+  # checker before the legacy download/noart path; never rerun this workflow.
+  if [[ $CONC == startup_failure && -f "$ROOT/base/.github/merger-retry" ]]; then
+    if ! OMA_RETRY_ROOT="$ROOT" python3 -I "$ROOT/base/tools/merger_retry.py" discover "$ID" "$SHA" "$ATT"; then
+      echo "$ID" >> "$ROOT/watch.txt"; rm -f "$ROOT/done/$ID.$ATT"
+    fi
+    return 0
+  fi
+  # Read the local ledger first: ordinary runs keep their original API cost.
+  local RETRY_MANAGED=0 retry_rc=0
+  if [[ $MODE != batch && -f "$ROOT/base/.github/merger-retry" ]]; then
+    OMA_RETRY_ROOT="$ROOT" python3 -I "$ROOT/base/tools/merger_retry.py" run-managed "$ID" "$SHA" || retry_rc=$?
+    if (( retry_rc > 1 )); then
+      echo "$ID" >> "$ROOT/watch.txt"; rm -f "$ROOT/done/$ID.$ATT"; return 0
+    fi
+    (( retry_rc != 0 )) || RETRY_MANAGED=1
+  fi
+  # A managed retry's artifact must match this execution attempt.
+  if (( RETRY_MANAGED )); then
+    local current_attempt
+    current_attempt=$(gh api "repos/$REPO/actions/runs/$ID" --jq '.run_attempt' 2>/dev/null) || current_attempt=""
+    if [[ $current_attempt != "$ATT" ]]; then
+      echo "$ID" >> "$ROOT/watch.txt"; rm -f "$ROOT/done/$ID.$ATT"; return 0
+    fi
+  fi
   # green = accepted, but only for a run of the current check-proof (it ends with the step "Fail unless accepted"):
   # an old copy of the workflow on another branch is green whatever the verdict and is titled with the PR title, so
   # its title must never be trusted; those runs (and anything unusual) go through the artifact, whose pr.txt is the
@@ -1501,7 +1556,9 @@ verdict() {  # $1 run id, $2 head sha, $3 attempt, $4 url, $5 old (1/0), $6 slot
     else
       cp -r "$ROOT/batch/$ID" "$W/artifact" || return 1
     fi
-  elif ! gh run download "$ID" --repo "$REPO" -n verdict -D "$W/artifact" >/dev/null 2>&1; then
+  elif ! { if (( RETRY_MANAGED )); then
+      merger_retry_download "$ID" "$SHA" "$ATT" "$W/artifact"
+    else gh run download "$ID" --repo "$REPO" -n verdict -D "$W/artifact"; fi; } >/dev/null 2>&1; then
     late_credit_without_artifact && return 0
     # not finished yet (left the in-progress list for a re-run or a queue) or no artifact: look again later, twice at
     # most (an artifact that is gone stays gone; the batch checker answers that head instead)
@@ -1513,6 +1570,12 @@ verdict() {  # $1 run id, $2 head sha, $3 attempt, $4 url, $5 old (1/0), $6 slot
     echo "$(date -u +%H:%M:%S) run $ID.$ATT ($TITLE): no artifact yet (try $NA)" >> "$ROOT/vlog.txt"
     keep_tracked_credit_intent
     echo "$ID" >> "$ROOT/watch.txt"; rm -f "$ROOT/done/$ID.$ATT"; return 0
+  fi
+  if (( RETRY_MANAGED )); then
+    current_attempt=$(gh api "repos/$REPO/actions/runs/$ID" --jq '.run_attempt' 2>/dev/null) || current_attempt=""
+    if [[ $current_attempt != "$ATT" ]]; then
+      echo "$ID" >> "$ROOT/watch.txt"; rm -f "$ROOT/done/$ID.$ATT"; return 0
+    fi
   fi
   PR=$(head -c 12 "$W/artifact/pr.txt" 2>/dev/null | tr -cd '0-9'); [ -n "$PR" ] || return 0
   if [[ -e "$ROOT/done/pr.$PR.$SHA" ]]; then
@@ -1590,7 +1653,7 @@ verdict() {  # $1 run id, $2 head sha, $3 attempt, $4 url, $5 old (1/0), $6 slot
     esac
   fi
   local VT0; VT0=$(date +%s)
-  ( cd "$W" && VERDICT_MODE="$MODE" OMA_GONE_DIR="$ROOT/gone-prs" RELINT="$W/relint.json" RUN_ID="$ID" RUN_ATTEMPT="$ATT" HEAD_SHA="$SHA" RUN_URL="$URL" REMERGE="$RM" \
+  ( cd "$W" && OMA_RETRY_ROOT="$ROOT" VERDICT_MODE="$MODE" OMA_GONE_DIR="$ROOT/gone-prs" RELINT="$W/relint.json" RUN_ID="$ID" RUN_ATTEMPT="$ATT" HEAD_SHA="$SHA" RUN_URL="$URL" REMERGE="$RM" \
       OMA_SITE_YIELD_DIR="$ROOT/siteyield" OMA_FAILFAST_FILE="$ROOT/gh-failfast.tsv" OMA_GITREAD_FILE="$ROOT/git-reads.tsv" timeout -k "${MERGER_WORKER_KILL_GRACE:-30}" 1200 bash "$B/tools/verdict_one.sh" ) > "$W/log.txt" 2>&1
   local RC=$? SUM VT; VT=$(( $(date +%s) - VT0 ))
   # MERGER_CHECK shadow or hz1: check-proof's verdict for this head, for the comparison with hz1's (tools/merger_hz1.sh)
@@ -1826,7 +1889,17 @@ writer_stop_wait() {
 }
 LLID="$$-$(date +%s%N)"; echo "$LLID" > "$ROOT/ledger_loop.id"; bash "$ROOT/base/tools/ledger_post.sh" loop "$LLID" & LLOOP=$!
 SPOOL="$ROOT/spool"; mkdir -p "$SPOOL"; touch watch.txt pending.txt
-spool() { local F="$SPOOL/.c.$BASHPID.$(date +%s%N)"; cat > "$F"; [ -s "$F" ] && mv "$F" "${F/\/.c./\/c.}" || rm -f "$F"; }
+spool() { local F="$SPOOL/.c.$BASHPID.$(date +%s%N)"; cat > "$F"
+  if [[ -f "$ROOT/base/.github/merger-retry" ]]; then
+    if ! OMA_RETRY_ROOT="$ROOT" python3 -I "$ROOT/base/tools/merger_retry.py" ingest "$F"; then
+      # Preserve startup discovery for a later tick; normal completed rows must
+      # still reach the dispatcher when the retry ledger is unavailable.
+      cp "$F" "$F.retry" && mv "$F.retry" "$ROOT/retry-ingest.${F##*/}" || rm -f "$F.retry"
+      echo "merger: retry ingestion deferred; completed spool retained" >&2
+    fi
+  fi
+  [ -s "$F" ] && mv "$F" "${F/\/.c./\/c.}" || rm -f "$F"
+}
 # The work is split in three processes, so that polling never leaves a slot idle:
 # - fast_poll: the check-proof runs that left the in-progress list, and the watched ones (every ~15 s);
 # - slow_poll: the 10-minute scan, the batch checker's verdicts, old verdict jobs, requeued runs, credits to resend,
@@ -1932,6 +2005,9 @@ slow_poll() {
   local LAST_SCAN=0 LAST_BATCH=0 LAST_OLD=0 OLDJOBS=1 LAST_CREDIT=0 LAST_SUCC=0 LAST_DEPLOY=0 LAST_BCHK=0 DEP="" DCH=0 N="" P="" SUCC_N="" LAST_LAT=0 LAT="" LATS="" LATC="" REQ_SHA="" CPID="" NOW B LAST_PROP=0 LAST_REVIEW_VOTE=0 RV_EVERY=1800 RV_MAX=1200 RV_RUN=0 LAST_BACKLOG_COPY=0 LAST_REDO=0 LAST_BACKFILL=0 BFPID=""
   while [ "$(date -u +%s)" -lt "$END" ]; do
     NOW=$(date -u +%s)
+    if [[ -f "$ROOT/base/.github/merger-retry" ]]; then
+      merger_retry_tick || echo "merger: retry dispatcher deferred" >&2
+    fi
     if [ $(( NOW - LAST_SCAN )) -ge 600 ]; then LAST_SCAN=$NOW; scan 10800 | spool; fi
     # Latency watch (28 Nov: /solved was slow again): every 30 minutes one cold render of /solved (a random _lat
     # parameter bypasses the page cache). Over 3 s: a line in the vlog and one GitHub issue "Slow page: /solved" (a new
