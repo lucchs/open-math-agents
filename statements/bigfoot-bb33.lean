@@ -18,6 +18,11 @@ machine "Bigfoot" halts on a blank tape. The page reports this as undecided
 and expected never to stop. The theorem says that the process never stops;
 its negation (that it stops after some number of steps) is an equally good
 answer.
+
+Note: an earlier merged version of this file stated only structural
+invariants of the process (a "partial formalization") and did not state the
+halting question itself. This version restores the faithful statement: the
+theorem below is exactly the undecided non-halting claim.
 -/
 
 namespace OMA.S_bigfoot_bb33
